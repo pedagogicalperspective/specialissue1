@@ -1,0 +1,2193 @@
+<style>
+/* ─── PedPer Guest Editor Workflow Guide — OJS embed ────────────────
+   Paste this entire block into OJS > Custom Page > HTML editor,
+   or send as standalone HTML/PDF to invited Guest Editors.
+   No <html>/<head>/<body> tags needed — OJS provides the wrapper.
+───────────────────────────────────────────────────────────────────── */
+
+:root {
+  --pp-dark:   #3b2a7a;
+  --pp-med:    #5c4db1;
+  --pp-light:  #ede9f8;
+  --pp-line:   #7c6fc4;
+  --pp-gold:   #f0a500;
+  --pp-text:   #1a1a2e;
+  --pp-muted:  #666;
+  --pp-white:  #ffffff;
+  --pp-ok:     #1a7a3b;
+  --pp-err:    #c0392b;
+  --pp-warn-bg:#fff8e6;
+  --pp-warn-bd:#f0a500;
+}
+
+/* reset only within our scope */
+.pg-wrap * { box-sizing: border-box; }
+.pg-wrap { font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px;
+           line-height: 1.75; color: var(--pp-text); max-width: 860px; margin: 0 auto; }
+.pg-wrap a { color: var(--pp-med); text-decoration: none; }
+.pg-wrap a:hover { text-decoration: underline; }
+.pg-wrap p  { margin: 0 0 10px; }
+.pg-wrap ol, .pg-wrap ul { padding-left: 22px; margin: 8px 0 10px; }
+.pg-wrap ol li, .pg-wrap ul li { margin-bottom: 5px; }
+.pg-wrap ul  { list-style: none; padding-left: 0; }
+.pg-wrap ul li::before { content: '▪'; color: var(--pp-med);
+  font-size: 11px; margin-right: 8px; vertical-align: 1px; }
+
+/* ── Hero ───────────────────────────────────────────────────────── */
+.pg-hero {
+  background: var(--pp-dark);
+  color: var(--pp-white);
+  padding: 40px 36px 32px;
+  border-radius: 10px;
+  text-align: center;
+  margin-bottom: 6px;
+}
+.pg-hero .pg-eyebrow {
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  color: #c9c0f0; margin-bottom: 8px;
+}
+.pg-hero h1 {
+  font-size: 32px; font-weight: 800; color: var(--pp-gold);
+  margin: 0 0 8px; line-height: 1.2;
+}
+.pg-hero .pg-sub { font-size: 13px; color: #c9c0f0; letter-spacing: 1px; }
+
+/* ── Info strip ─────────────────────────────────────────────────── */
+.pg-strip {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 1px; background: var(--pp-line);
+  border: 1px solid var(--pp-line); border-radius: 8px;
+  overflow: hidden; margin-bottom: 28px;
+}
+.pg-strip .sc { background: var(--pp-light); padding: 13px 8px; text-align: center; }
+.pg-strip .sc .sl { font-size: 10px; color: var(--pp-muted);
+  text-transform: uppercase; letter-spacing: .5px; }
+.pg-strip .sc .sv { font-size: 14px; font-weight: 700; color: var(--pp-dark); margin-top: 2px; }
+
+/* ── TOC card ───────────────────────────────────────────────────── */
+.pg-toc {
+  background: var(--pp-white);
+  border: 1px solid #d8d1f2;
+  border-left: 4px solid var(--pp-med);
+  border-radius: 8px;
+  padding: 22px 26px;
+  margin-bottom: 32px;
+}
+.pg-toc .pg-toc-title {
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--pp-dark); font-weight: 700; margin-bottom: 14px;
+}
+.pg-toc ol { columns: 2; column-gap: 28px; padding-left: 18px; margin: 0; list-style: decimal; }
+.pg-toc ol li { margin-bottom: 6px; break-inside: avoid; }
+.pg-toc ol li::before { display: none; }
+.pg-toc ol li a { font-size: 13px; color: var(--pp-med); font-weight: 500; }
+.pg-toc ol li a:hover { color: var(--pp-dark); }
+
+/* ── Section ────────────────────────────────────────────────────── */
+.pg-sec { margin-bottom: 36px; scroll-margin-top: 24px; }
+.pg-sec-hd {
+  background: var(--pp-med); color: var(--pp-white);
+  font-size: 14.5px; font-weight: 700;
+  padding: 10px 18px; border-radius: 6px 6px 0 0;
+  display: flex; align-items: center; gap: 10px;
+}
+.pg-sec-hd .pg-sec-num {
+  background: rgba(255,255,255,.18); border-radius: 50%;
+  width: 26px; height: 26px; min-width: 26px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800;
+}
+.pg-sec-body {
+  background: var(--pp-white);
+  border: 1px solid #d8d1f2; border-top: none;
+  border-radius: 0 0 6px 6px;
+  padding: 20px 22px;
+}
+
+/* ── Sub-heading ─────────────────────────────────────────────────── */
+.pg-sub {
+  font-size: 14px; font-weight: 700; color: var(--pp-dark);
+  border-bottom: 2px solid #d8d1f2;
+  padding-bottom: 4px; margin: 22px 0 10px;
+  scroll-margin-top: 24px;
+}
+.pg-sub:first-child { margin-top: 0; }
+
+/* ── Helpers ─────────────────────────────────────────────────────── */
+.pg-kv { margin-bottom: 7px; }
+.pg-kv strong { color: var(--pp-dark); }
+
+.pg-info {
+  background: var(--pp-light); border-left: 4px solid var(--pp-med);
+  border-radius: 0 6px 6px 0; padding: 13px 17px;
+  margin: 10px 0; font-style: italic; font-size: 13.5px; color: var(--pp-text);
+}
+.pg-info.no-italic { font-style: normal; }
+.pg-note {
+  background: var(--pp-warn-bg); border-left: 4px solid var(--pp-warn-bd);
+  border-radius: 0 6px 6px 0; padding: 11px 15px;
+  margin: 10px 0; font-size: 13.5px;
+}
+.pg-note strong { color: #7a5000; }
+
+/* ── Tables ──────────────────────────────────────────────────────── */
+.pg-tbl-wrap { overflow-x: auto; margin: 14px 0; }
+.pg-tbl-wrap table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.pg-tbl-wrap table thead tr { background: var(--pp-dark); color: var(--pp-white); }
+.pg-tbl-wrap table thead th { padding: 9px 11px; text-align: left;
+  border: 1px solid #4a3a8a; font-weight: 600; }
+.pg-tbl-wrap table tbody tr:nth-child(odd)  { background: var(--pp-white); }
+.pg-tbl-wrap table tbody tr:nth-child(even) { background: var(--pp-light); }
+.pg-tbl-wrap table tbody td { padding: 8px 11px; border: 1px solid #d8d1f2; vertical-align: top; }
+.pg-tbl-wrap table tbody td:first-child { font-weight: 600; color: var(--pp-dark); }
+
+/* badges (decision recommendations) */
+.badge-accept { display:inline-block; background:#e8f7ee; color:#1a7a3b; border:1px solid #1a7a3b;
+  border-radius:4px; padding:2px 10px; font-size:12px; font-weight:700; white-space:nowrap; }
+.badge-minor  { display:inline-block; background:#fff8e6; color:#7a5200; border:1px solid #b5780c;
+  border-radius:4px; padding:2px 10px; font-size:12px; font-weight:700; white-space:nowrap; }
+.badge-major  { display:inline-block; background:#fff3e0; color:#7a4400; border:1px solid #c97000;
+  border-radius:4px; padding:2px 10px; font-size:12px; font-weight:700; white-space:nowrap; }
+.badge-reject { display:inline-block; background:#faeaea; color:#c0392b; border:1px solid #c0392b;
+  border-radius:4px; padding:2px 10px; font-size:12px; font-weight:700; white-space:nowrap; }
+
+.ok  { color: var(--pp-ok);  font-weight: 700; }
+.err { color: var(--pp-err); font-weight: 700; }
+
+/* ── Timeline ────────────────────────────────────────────────────── */
+.pg-timeline { margin: 14px 0; }
+.pg-tl-row { display: flex; gap: 0; align-items: stretch; margin-bottom: 6px; }
+.pg-tl-label {
+  background: var(--pp-dark); color: var(--pp-white);
+  font-size: 12px; font-weight: 700; padding: 8px 12px;
+  min-width: 220px; display: flex; align-items: center; gap: 6px;
+  border-radius: 4px 0 0 4px;
+}
+.pg-tl-tag {
+  background: rgba(255,255,255,.15); border-radius: 10px;
+  padding: 1px 7px; font-size: 10.5px; font-weight: 600; white-space: nowrap;
+}
+.pg-tl-body {
+  background: var(--pp-light); border: 1px solid #d8d1f2;
+  border-left: none; border-radius: 0 4px 4px 0;
+  padding: 8px 14px; flex: 1; font-size: 13.5px;
+}
+
+/* ── Role split (Can / Cannot) ───────────────────────────────────── */
+.pg-role-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 14px; margin: 12px 0 6px;
+}
+.pg-role-col { border-radius: 8px; padding: 16px 18px; }
+.pg-role-can  { background: #e8f7ee; border: 1px solid #1a7a3b; }
+.pg-role-cant { background: #faeaea; border: 1px solid #c0392b; }
+.pg-role-col h4 {
+  margin: 0 0 8px; font-size: 13px;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.pg-role-can h4  { color: var(--pp-ok); }
+.pg-role-cant h4 { color: var(--pp-err); }
+.pg-role-col ul { margin: 0; }
+.pg-role-col ul li { font-size: 13.5px; margin-bottom: 6px; }
+.pg-role-can  ul li::before { content: '✓'; color: var(--pp-ok); font-weight: 800; margin-right: 8px; }
+.pg-role-cant ul li::before { content: '✕'; color: var(--pp-err); font-weight: 800; margin-right: 8px; }
+
+/* ── Stage card (OJS workflow stages) ────────────────────────────── */
+.pg-stage {
+  border: 1px solid #d8d1f2; border-radius: 8px;
+  margin: 12px 0; overflow: hidden;
+}
+.pg-stage-hd {
+  background: var(--pp-light); padding: 10px 16px;
+  border-bottom: 1px solid #d8d1f2;
+  display: flex; align-items: center; gap: 12px;
+}
+.pg-stage-num {
+  background: var(--pp-dark); color: var(--pp-white);
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800;
+}
+.pg-stage-title { font-weight: 700; color: var(--pp-dark); font-size: 14px; }
+.pg-stage-tag {
+  margin-left: auto; background: var(--pp-gold); color: var(--pp-dark);
+  font-size: 10.5px; font-weight: 700; padding: 2px 9px;
+  border-radius: 10px; letter-spacing: 0.3px;
+}
+.pg-stage-body { padding: 14px 18px; font-size: 13.5px; }
+.pg-stage-body ul li { font-size: 13.5px; }
+
+/* ── Quick reference card ────────────────────────────────────────── */
+.pg-ref-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 10px; margin: 12px 0 4px;
+}
+.pg-ref-card {
+  background: var(--pp-white); border: 1px solid #d8d1f2;
+  border-left: 3px solid var(--pp-gold);
+  border-radius: 4px; padding: 10px 14px;
+}
+.pg-ref-card .rk {
+  font-size: 11px; color: var(--pp-muted); text-transform: uppercase;
+  letter-spacing: .5px; font-weight: 700; margin-bottom: 3px;
+}
+.pg-ref-card .rv { font-size: 13px; color: var(--pp-dark); font-weight: 600; }
+
+/* ── Footer band ─────────────────────────────────────────────────── */
+.pg-foot {
+  background: var(--pp-dark); color: var(--pp-white);
+  border-radius: 10px; padding: 26px 28px; text-align: center; margin-top: 44px;
+}
+.pg-foot .pf-t { font-size: 17px; font-weight: 700; margin-bottom: 5px; }
+.pg-foot .pf-s { color: #c9c0f0; font-size: 13px; margin-bottom: 7px; }
+.pg-foot .pf-l { font-size: 13.5px; margin-bottom: 5px; }
+.pg-foot .pf-l a { color: var(--pp-gold); }
+.pg-foot .pf-a { color: #c9c0f0; font-size: 12px; font-style: italic; }
+
+/* ── Figure ──────────────────────────────────────────────────────── */
+.pg-figure { margin: 18px 0 6px; }
+.pg-figure figcaption {
+  font-size: 13px; color: var(--pp-muted); line-height: 1.65;
+  padding: 10px 14px; border-left: 3px solid #d8d1f2;
+  background: var(--pp-light);
+}
+.pg-figure figcaption strong { color: var(--pp-dark); }
+
+/* ── Responsive ──────────────────────────────────────────────────── */
+@media (max-width: 580px) {
+  .pg-strip { grid-template-columns: repeat(2,1fr); }
+  .pg-toc ol { columns: 1; }
+  .pg-hero h1 { font-size: 24px; }
+  .pg-hero { padding: 28px 18px 22px; }
+  .pg-tl-label { min-width: 110px; font-size: 11px; }
+  .pg-role-grid { grid-template-columns: 1fr; }
+  .pg-ref-grid { grid-template-columns: 1fr; }
+}
+
+/* ─── DİL SEÇİCİ — i18n controls ─────────────────────────────── */
+.pp-i18n-root { font-family: 'Segoe UI', Arial, sans-serif; }
+.pp-i18n-root .pg-wrap { display: none; }
+.pp-i18n-root.lang-tr .pg-wrap[data-lang="tr"] { display: block; }
+.pp-i18n-root.lang-en .pg-wrap[data-lang="en"] { display: block; }
+.pp-i18n-root.lang-pt .pg-wrap[data-lang="pt"] { display: block; }
+
+.pp-langbar { max-width: 860px; margin: 0 auto 14px; padding: 8px 10px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  background: #fff; border: 1px solid #d8d1f2; border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(59,42,122,0.06); position: sticky; top: 0; z-index: 50; }
+.pp-langbar .pp-lb-label { font-size: 11px; letter-spacing: 1.5px;
+  text-transform: uppercase; color: #5c4db1; font-weight: 700;
+  margin-right: 4px; padding-left: 4px; }
+.pp-langbar .pp-lb-btn { font: inherit; cursor: pointer; border: 1px solid #d8d1f2;
+  background: #fff; color: #5c4db1; padding: 6px 14px; border-radius: 6px;
+  font-size: 13px; font-weight: 600; letter-spacing: .3px;
+  transition: all .15s ease; display: inline-flex; align-items: center; gap: 6px; }
+.pp-langbar .pp-lb-btn:hover { border-color: #5c4db1; color: #3b2a7a; }
+.pp-langbar .pp-lb-btn.active { background: #3b2a7a; color: #fff; border-color: #3b2a7a; }
+.pp-langbar .pp-lb-btn .pp-flag { font-size: 14px; line-height: 1; }
+.pp-langbar .pp-lb-spacer { flex: 1; }
+.pp-langbar .pp-lb-meta { font-size: 11px; color: #888; font-style: italic;
+  padding-right: 6px; }
+
+@media (max-width: 580px) {
+  .pp-langbar { padding: 7px 8px; gap: 6px; }
+  .pp-langbar .pp-lb-btn { padding: 5px 10px; font-size: 12px; }
+  .pp-langbar .pp-lb-meta { display: none; }
+}
+</style>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     PedPer Misafir Editör İş Akışı Kılavuzu — TR · EN · PT (Birleşik)
+     Pedagogical Perspective · Cilt 5, Sayı 3 (Özel Sayı, Aralık 2026)
+
+     Kullanım:
+       • OJS > Custom Page > HTML editörüne yapıştırın; OJS sarmalayıcı sağlar
+       • Veya bu dosyayı bağımsız HTML olarak yayımlayın
+       • Dil seçimi otomatik olarak localStorage'da saklanır
+       • İlk açılışta tarayıcı dili tespit edilir; aksi hâlde Türkçe varsayılan
+══════════════════════════════════════════════════════════════ -->
+<div class="pp-i18n-root">
+
+
+<!-- ═══════ DİL SEÇİCİ — Language Selector ═══════ -->
+<div class="pp-langbar" role="tablist" aria-label="Language selector">
+  <span class="pp-lb-label">Lang</span>
+  <button type="button" class="pp-lb-btn" data-set-lang="tr" role="tab" aria-selected="false">
+    <span class="pp-flag">🇹🇷</span> Türkçe
+  </button>
+  <button type="button" class="pp-lb-btn" data-set-lang="en" role="tab" aria-selected="false">
+    <span class="pp-flag">🇬🇧</span> English
+  </button>
+  <button type="button" class="pp-lb-btn" data-set-lang="pt" role="tab" aria-selected="false">
+    <span class="pp-flag">🇵🇹</span> Português
+  </button>
+  <span class="pp-lb-spacer"></span>
+  <span class="pp-lb-meta">Pedagogical Perspective · Vol. 5 / 3 · 2026</span>
+</div>
+
+
+<div class="pg-wrap" data-lang="tr">
+
+  <!-- HERO -->
+  <div class="pg-hero">
+    <div class="pg-eyebrow">Pedagogical Perspective &nbsp;·&nbsp; Özel Sayı</div>
+    <h1>Misafir Editör İş Akışı Kılavuzu</h1>
+    <div class="pg-sub" style="border:none;margin:0;padding:0;color:#c9c0f0;font-size:13px;font-weight:400;letter-spacing:1px;">
+      OJS'de editöryal süreçler &nbsp;·&nbsp; Roller ve sorumluluklar &nbsp;·&nbsp; Adım adım
+    </div>
+  </div>
+
+  <!-- INFO STRIP -->
+  <div class="pg-strip">
+    <div class="sc"><div class="sl">Sayı</div><div class="sv">Cilt 5, Sayı 3</div></div>
+    <div class="sc"><div class="sl">Yayın Tarihi</div><div class="sv">Aralık 2026</div></div>
+    <div class="sc"><div class="sl">Değerlendirme</div><div class="sv">Çift Kör</div></div>
+    <div class="sc"><div class="sl">Nihai Karar</div><div class="sv">Baş Editör</div></div>
+  </div>
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="pg-toc">
+    <div class="pg-toc-title">İçindekiler</div>
+    <ol>
+      <li><a href="#pg-s1-tr">Hoş Geldiniz ve Rolünüz</a></li>
+      <li><a href="#pg-s2-tr">Yetki ve Sınırlar</a></li>
+      <li><a href="#pg-s3-tr">OJS Erişim ve Kurulum</a></li>
+      <li><a href="#pg-s4-tr">Özel Sayı Takvimi</a></li>
+      <li><a href="#pg-s5-tr">Uçtan Uca İş Akışı</a></li>
+      <li><a href="#pg-s6-tr">Ön Editöryal İnceleme</a></li>
+      <li><a href="#pg-s7-tr">Hakem Seçimi ve Daveti</a></li>
+      <li><a href="#pg-s8-tr">Hakemlik Sürecinin Yönetimi</a></li>
+      <li><a href="#pg-s9-tr">Baş Editöre Tavsiye</a></li>
+      <li><a href="#pg-s10-tr">Revizyon Süreci</a></li>
+      <li><a href="#pg-s11-tr">İletişim Protokolleri</a></li>
+      <li><a href="#pg-s12-tr">Çıkar Çatışması</a></li>
+      <li><a href="#pg-s13-tr">Araçlar, Şablonlar ve Formlar</a></li>
+      <li><a href="#pg-s14-tr">OJS Hızlı Başvuru Kartı</a></li>
+      <li><a href="#pg-s15-tr">İletişim ve Destek</a></li>
+    </ol>
+  </div>
+
+
+  <!-- ══ 1. HOŞ GELDİNİZ ═══════════════════════════════════════ -->
+  <div class="pg-sec" id="pg-s1-tr">
+    <div class="pg-sec-hd"><span class="pg-sec-num">1</span> Hoş Geldiniz ve Rolünüz</div>
+    <div class="pg-sec-body">
+      <p><strong>Pedagogical Perspective (PedPer)</strong> dergisine hoş geldiniz. Yaklaşan tematik sayının (<strong>Cilt 5, Sayı 3 — Aralık 2026</strong>) Misafir Editörü olarak, eğitim alanına odaklanmış ve nitelikli bir katkı sunulması sürecinde merkezî bir rol üstleniyorsunuz. Bu kılavuz, editöryal işin OJS (Open Journal Systems) platformunda nasıl yürütüldüğünü ve her aşamada sizden beklenenleri açıklar.</p>
+
+      <p>PedPer'de bir Misafir Editör, özel sayının <strong>akademik yönelimi</strong> ile sayıya atanan başvuruların <strong>operasyonel yönetiminden</strong> sorumludur. Yazarlarla koordinasyonu sağlar; uygun hakemleri belirleyip davet eder; hakemlik sürecini izler ve her makale için bir tavsiye hazırlar. <strong>Nihai kabul kararı Baş Editöre aittir</strong>; bu yapı, derginin editöryal standartlarıyla tutarlılığı güvence altına alır.</p>
+
+      <div class="pg-info">Tüm tematik sayı başvuruları, normal başvurularla aynı <strong>çift kör hakem değerlendirmesi</strong> standartlarına tâbidir. Özel sayılar için değerlendirme titizliğinde herhangi bir azaltma veya değişiklik söz konusu değildir.</div>
+
+      <div class="pg-sub">Bu kılavuzun amacı</div>
+      <p>Misafir Editörlere, OJS iş akışının nasıl yapılandırıldığını, her editöryal eylemin sistemin neresinde gerçekleştiğini, kararların nasıl yönlendirildiğini ve yazarlarla, hakemlerle ve editöryal ofis ile nasıl iletişim kurulacağını gösteren tek, öngörülebilir bir başvuru kaynağı sunmaktır. Hem ilk uyum sürecinde hem de sayının yayın hayatına geçtiği süre boyunca günlük bir rehber olarak kullanılması hedeflenmiştir.</p>
+    </div>
+  </div>
+
+
+  <!-- ══ 2. YETKİ VE SINIRLAR ═══════════════════════════════ -->
+  <div class="pg-sec" id="pg-s2-tr">
+    <div class="pg-sec-hd"><span class="pg-sec-num">2</span> Yetki ve Sınırlar</div>
+    <div class="pg-sec-body">
+      <p>Tematik bir sayıda editöryal yetki, Misafir Editörler ile Baş Editör arasında paylaşılır. Aşağıdaki ayrım, sizin yetki alanınıza giren ile Baş Editöre ayrılmış olanı netleştirir.</p>
+
+      <div class="pg-role-grid">
+        <div class="pg-role-col pg-role-can">
+          <h4>Misafir Editör — Yapabilir</h4>
+          <ul>
+            <li>Tematik kapsamı ve makale çağrısının içeriğini tanımlamak</li>
+            <li>Kapsam, özgünlük ve makalenin tamlığı açısından ön inceleme (masa değerlendirmesi) yapmak</li>
+            <li>Açıkça kapsam dışı kalan makaleler için masa reddi tavsiyesinde bulunmak</li>
+            <li>OJS üzerinden nitelikli ve bağımsız hakemleri belirleyip davet etmek</li>
+            <li>Hakem taahhütleri için hatırlatmalar göndermek ve takip yapmak</li>
+            <li>Hakem raporlarını okumak ve sentezlemek</li>
+            <li>Editöryal gerekçeli bir tavsiye sunmak (Kabul / Minör / Majör / Ret)</li>
+            <li>Revize edilen makaleleri inceleyerek hakem yorumlarına yanıt verme düzeyini değerlendirmek</li>
+            <li>Makale sırasını ve giriş yazısını (editör yazısını) koordine etmek</li>
+          </ul>
+        </div>
+        <div class="pg-role-col pg-role-cant">
+          <h4>Misafir Editör — Yapamaz</h4>
+          <ul>
+            <li>Nihai kabul, ret veya revizyon kararını vermek</li>
+            <li>iThenticate benzerlik kontrolünü atlamak veya geçersiz kılmak</li>
+            <li>Kişisel, kurumsal veya akademik çıkar çatışması bulunan bir makaleyi yürütmek</li>
+            <li>Çekilme düzenlemesi yapmadan kendi özel sayısına makale yazmak veya ortak yazar olmak</li>
+            <li>Makale dosyalarını, hakem kimliklerini veya raporları OJS dışında paylaşmak</li>
+            <li>Dergi politikalarını, editöryal standartları veya değerlendirme eşiklerini değiştirmek</li>
+            <li>DOI atamak, üretim takvimi belirlemek veya sayıyı bağımsız olarak yayımlamak</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pg-note"><strong>Nihai karar.</strong> Her makale için bağlayıcı karar mektubunu <strong>Baş Editör</strong> imzalar. Sizin göreviniz, gerekçesi sağlam bir tavsiye sunmaktır; Baş Editör tavsiyenizi raporlarla birlikte değerlendirir, onaylar veya gerekirse uyarlar.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ 3. OJS ERİŞİM ═══════════════════════════════════════ -->
+  <div class="pg-sec" id="pg-s3-tr">
+    <div class="pg-sec-hd"><span class="pg-sec-num">3</span> OJS Erişim ve Kurulum</div>
+    <div class="pg-sec-body">
+
+      <div class="pg-sub">3.1 &nbsp; Hesap oluşturma</div>
+      <p>Henüz PedPer OJS hesabınız yoksa <a href="https://pedagogicalperspective.com/index.php/pub/user/register" target="_blank">pedagogicalperspective.com/user/register</a> adresinden kayıt olun. Kurumsal e-postanızı kullanın ve ORCID kimliğinizi ekleyin. Hesabınız oluştuğunda Yayın Müdürünü bilgilendirin; rol yükseltme ancak bundan sonra yapılabilir.</p>
+
+      <div class="pg-sub">3.2 &nbsp; Rol ataması</div>
+      <p>Baş Editör, OJS içinde size özel sayı bölümüyle sınırlı <strong>Section Editor (Bölüm Editörü)</strong> rolünü atar. Bu rol, atanan makaleleri yürütmeniz için gerekli izinleri sağlar. Rol, sayının yaşam döngüsü boyunca geçerlidir ve süreç tamamlandıktan sonra kaldırılır.</p>
+
+      <div class="pg-tbl-wrap">
+        <table>
+          <thead><tr><th>OJS Rolü</th><th>Sağladığı yetki</th></tr></thead>
+          <tbody>
+            <tr><td>Section Editor (Misafir Editör)</td><td>Atanan başvuruları görüntüleme; hakem davet etme; hakem raporlarını okuma; tavsiye kaydetme; OJS mesajlaşması üzerinden yazarla iletişim.</td></tr>
+            <tr><td>Reviewer (Hakem)</td><td>Yürütme için varsayılan rol değildir. Başka dergilerde ayrı olarak hakem rolü taşıyabilirsiniz.</td></tr>
+            <tr><td>Editor / Editor-in-Chief</td><td>Dergi yönetimine ayrılmıştır; nihai kararları verir ve üretim sürecini başlatır.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pg-sub">3.3 &nbsp; İlk giriş kontrol listesi</div>
+      <ul>
+        <li><strong>Profilinizin</strong> tam olduğunu doğrulayın: ad, kurum, ORCID, hakemlik ilgi alanları, diller.</li>
+        <li>Giden e-postalar için OJS profilinize bir <strong>imza bloğu</strong> ekleyin.</li>
+        <li>Hakem yanıtlarını ve revizyon yüklemelerini hızla almak için <strong>bildirim tercihlerini</strong> doğrulayın.</li>
+        <li><a href="https://pedagogicalperspective.com/index.php/pub/login" target="_blank">Giriş URL'sini</a> ve editöryal panoyu yer imlerinize ekleyin.</li>
+      </ul>
+
+      <div class="pg-info no-italic">OJS arayüzünde herhangi bir adımdan emin değilseniz doğaçlama yapmayın — Yayın Müdürüne <a href="mailto:info@pedagogicalperspective.com">info@pedagogicalperspective.com</a> adresinden ulaşın. OJS'deki birçok eylem, yazar ve hakemlere otomatik e-posta tetikler.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ 4. ÖZEL SAYI TAKVİMİ ═══════════════════════════════ -->
+  <div class="pg-sec" id="pg-s4-tr">
+    <div class="pg-sec-hd"><span class="pg-sec-num">4</span> Özel Sayı Takvimi</div>
+    <div class="pg-sec-body">
+      <p>Cilt 5, Sayı 3 (Aralık 2026) sayısı aşağıdaki kilometre taşlarını izler. Tarihler Baş Editör ile mutabakat hâlinde ayarlanabilir; olası sapmalar ortaya çıkar çıkmaz bildirilmelidir.</p>
+
+      <div class="pg-timeline">
+        <div class="pg-tl-row">
+          <div class="pg-tl-label">Sayı Açılışı <span class="pg-tl-tag">A-9</span></div>
+          <div class="pg-tl-body">Makale çağrısı yayımlanır; tematik kapsam ve başvuru penceresi dergi sitesinde ve akademik ağlarda duyurulur.</div>
+        </div>
+        <div class="pg-tl-row">
+          <div class="pg-tl-label">Başvuru Penceresi <span class="pg-tl-tag">≈ 12 hf</span></div>
+          <div class="pg-tl-body">Yazarlar OJS üzerinden başvurularını yapar; özel sayı bölümünü seçer. Başvurular geldikçe Misafir Editörlere görünür hâle gelir.</div>
+        </div>
+        <div class="pg-tl-row">
+          <div class="pg-tl-label">Ön İnceleme <span class="pg-tl-tag">≤ 3 gün</span></div>
+          <div class="pg-tl-body">Kapsam, tamlık ve etik beyanlar kontrol edilir. Açıkça uygunsuz başvurular hızla iade edilir.</div>
+        </div>
+        <div class="pg-tl-row">
+          <div class="pg-tl-label">Benzerlik Taraması</div>
+          <div class="pg-tl-body">Editöryal ofis tarafından, makale değerlendirmeye gönderilmeden önce iThenticate raporu üretilir.</div>
+        </div>
+        <div class="pg-tl-row">
+          <div class="pg-tl-label">Dış Hakemlik <span class="pg-tl-tag">≤ 4 hf</span></div>
+          <div class="pg-tl-body">Çift kör koşullarda iki bağımsız hakem. Hakem seçimi ve hatırlatmalar Misafir Editör tarafından yönetilir.</div>
+        </div>
+        <div class="pg-tl-row">
+          <div class="pg-tl-label">ME Tavsiyesi</div>
+          <div class="pg-tl-body">Misafir Editör, gerekçeli bir tavsiyeyi yapılandırılmış biçimde kaydeder ve Baş Editöre iletir.</div>
+        </div>
+        <div class="pg-tl-row">
+          <div class="pg-tl-label">Baş Editör Kararı</div>
+          <div class="pg-tl-body">Baş Editör, raporları ve tavsiyeyi inceler; resmi kararı OJS üzerinden iletir.</div>
+        </div>
+        <div class="pg-tl-row">
+          <div class="pg-tl-label">Yazar Revizyonu <span class="pg-tl-tag">15 gün</span></div>
+          <div class="pg-tl-body">Revize makale ve madde madde yanıt mektubu. Talep üzerine süre uzatılabilir. Majör revizyonlarda ikinci tur değerlendirme yapılabilir.</div>
+        </div>
+        <div class="pg-tl-row">
+          <div class="pg-tl-label">Düzelti ve Dizgi</div>
+          <div class="pg-tl-body">Baş Editör tarafından nihai kabul kaydedildikten sonra editöryal ofis tarafından yürütülür.</div>
+        </div>
+        <div class="pg-tl-row">
+          <div class="pg-tl-label">Sayı Yayını <span class="pg-tl-tag">Ara 2026</span></div>
+          <div class="pg-tl-body">Sayının derlenmesi, DOI tahsisi, dergi sitesinde yayımlanması ve duyurusu.</div>
+        </div>
+      </div>
+
+      <div class="pg-info">"A-9" ifadesi "yayından dokuz ay önce" anlamına gelir. Her kilometre taşı için kesin takvim Baş Editör tarafından onaylanır ve ayrı bir çalışma takvimi olarak iletilir.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ 5. UÇTAN UCA İŞ AKIŞI ══════════════════════════════ -->
+  <div class="pg-sec" id="pg-s5-tr">
+    <div class="pg-sec-hd"><span class="pg-sec-num">5</span> Uçtan Uca İş Akışı</div>
+    <div class="pg-sec-body">
+      <p>OJS her makaleyi dört ardışık aşamaya ayırır. Misafir Editörler en yoğun şekilde <strong>Aşama 1 (Başvuru)</strong> ve <strong>Aşama 2 (Değerlendirme)</strong> aşamalarında görev alır; <strong>Aşama 3 (Düzelti)</strong> ile <strong>Aşama 4 (Üretim)</strong> nihai kabulden sonra editöryal ofis tarafından yürütülür.</p>
+
+      <!-- Workflow Diagram -->
+      <figure class="pg-figure">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 760" width="100%" font-family="'Segoe UI', Arial, sans-serif" style="display:block;max-width:580px;margin:0 auto;">
+          <defs>
+            <marker id="ge-arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#3b2a7a"/></marker>
+            <marker id="ge-arr-gold" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#c97000"/></marker>
+            <filter id="ge-sh"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#3b2a7a" flood-opacity="0.12"/></filter>
+          </defs>
+          <rect width="580" height="760" fill="#fafaf9"/>
+          <rect x="0" y="0" width="5" height="760" fill="#3b2a7a"/>
+
+          <rect x="20" y="20" width="540" height="30" rx="4" fill="#3b2a7a"/>
+          <text x="290" y="40" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">AŞAMA 1 · BAŞVURU</text>
+
+          <rect x="180" y="62" width="220" height="42" rx="6" fill="#fff" stroke="#3b2a7a" stroke-width="1.6" filter="url(#ge-sh)"/>
+          <text x="290" y="80" text-anchor="middle" fill="#3b2a7a" font-size="12" font-weight="700">Yeni Başvuru</text>
+          <text x="290" y="96" text-anchor="middle" fill="#666" font-size="10.5">yazar OJS'ye yükler</text>
+          <line x1="290" y1="104" x2="290" y2="124" stroke="#3b2a7a" stroke-width="1.8" marker-end="url(#ge-arr)"/>
+
+          <rect x="160" y="126" width="260" height="46" rx="6" fill="#ede9f8" stroke="#5c4db1" stroke-width="1.6" filter="url(#ge-sh)"/>
+          <text x="290" y="145" text-anchor="middle" fill="#3b2a7a" font-size="12" font-weight="700">Ön Editöryal İnceleme</text>
+          <text x="290" y="161" text-anchor="middle" fill="#666" font-size="10.5">Misafir Editör · kapsam ve tamlık</text>
+          <line x1="290" y1="172" x2="290" y2="192" stroke="#3b2a7a" stroke-width="1.8" marker-end="url(#ge-arr)"/>
+
+          <rect x="180" y="194" width="220" height="42" rx="6" fill="#fff" stroke="#3b2a7a" stroke-width="1.6"/>
+          <text x="290" y="212" text-anchor="middle" fill="#3b2a7a" font-size="12" font-weight="700">iThenticate Kontrolü</text>
+          <text x="290" y="228" text-anchor="middle" fill="#666" font-size="10.5">editöryal ofis</text>
+          <line x1="290" y1="236" x2="290" y2="256" stroke="#3b2a7a" stroke-width="1.8" marker-end="url(#ge-arr)"/>
+
+          <rect x="20" y="258" width="540" height="30" rx="4" fill="#3b2a7a"/>
+          <text x="290" y="278" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">AŞAMA 2 · DEĞERLENDİRME</text>
+
+          <rect x="160" y="300" width="260" height="46" rx="6" fill="#ede9f8" stroke="#5c4db1" stroke-width="1.6" filter="url(#ge-sh)"/>
+          <text x="290" y="319" text-anchor="middle" fill="#3b2a7a" font-size="12" font-weight="700">Hakem Seçimi ve Daveti</text>
+          <text x="290" y="335" text-anchor="middle" fill="#666" font-size="10.5">Misafir Editör · ≥ 2 hakem</text>
+          <line x1="290" y1="346" x2="290" y2="366" stroke="#3b2a7a" stroke-width="1.8" marker-end="url(#ge-arr)"/>
+
+          <rect x="180" y="368" width="220" height="42" rx="6" fill="#fff" stroke="#3b2a7a" stroke-width="1.6"/>
+          <text x="290" y="386" text-anchor="middle" fill="#3b2a7a" font-size="12" font-weight="700">Çift Kör Değerlendirme</text>
+          <text x="290" y="402" text-anchor="middle" fill="#666" font-size="10.5">≤ 4 hafta hedef</text>
+          <line x1="290" y1="410" x2="290" y2="430" stroke="#3b2a7a" stroke-width="1.8" marker-end="url(#ge-arr)"/>
+
+          <rect x="160" y="432" width="260" height="46" rx="6" fill="#ede9f8" stroke="#5c4db1" stroke-width="1.6" filter="url(#ge-sh)"/>
+          <text x="290" y="451" text-anchor="middle" fill="#3b2a7a" font-size="12" font-weight="700">Tavsiye</text>
+          <text x="290" y="467" text-anchor="middle" fill="#666" font-size="10.5">Misafir Editör → Baş Editör</text>
+          <line x1="290" y1="478" x2="290" y2="498" stroke="#c97000" stroke-width="1.8" marker-end="url(#ge-arr-gold)"/>
+
+          <rect x="180" y="500" width="220" height="46" rx="6" fill="#fff8e6" stroke="#c97000" stroke-width="1.8" filter="url(#ge-sh)"/>
+          <text x="290" y="519" text-anchor="middle" fill="#7a4400" font-size="12" font-weight="700">Baş Editör Kararı</text>
+          <text x="290" y="535" text-anchor="middle" fill="#7a4400" font-size="10.5">Kabul · Minör · Majör · Ret</text>
+          <line x1="290" y1="546" x2="290" y2="566" stroke="#3b2a7a" stroke-width="1.8" marker-end="url(#ge-arr)"/>
+
+          <rect x="180" y="568" width="220" height="42" rx="6" fill="#fff" stroke="#3b2a7a" stroke-width="1.6"/>
+          <text x="290" y="586" text-anchor="middle" fill="#3b2a7a" font-size="12" font-weight="700">Yazar Revizyonu · 15 gün</text>
+          <text x="290" y="602" text-anchor="middle" fill="#666" font-size="10.5">madde madde yanıt</text>
+          <line x1="290" y1="610" x2="290" y2="630" stroke="#3b2a7a" stroke-width="1.8" marker-end="url(#ge-arr)"/>
+
+          <rect x="20" y="632" width="540" height="30" rx="4" fill="#3b2a7a"/>
+          <text x="290" y="652" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">AŞAMA 3 · DÜZELTİ &nbsp;|&nbsp; AŞAMA 4 · ÜRETİM</text>
+
+          <rect x="180" y="676" width="220" height="42" rx="6" fill="#fff" stroke="#3b2a7a" stroke-width="1.6"/>
+          <text x="290" y="694" text-anchor="middle" fill="#3b2a7a" font-size="12" font-weight="700">Editöryal Ofis</text>
+          <text x="290" y="710" text-anchor="middle" fill="#666" font-size="10.5">düzelti · dizgi · yayın</text>
+
+          <rect x="20" y="734" width="14" height="14" fill="#ede9f8" stroke="#5c4db1"/>
+          <text x="42" y="745" fill="#666" font-size="11">Misafir Editör eylemi</text>
+          <rect x="200" y="734" width="14" height="14" fill="#fff8e6" stroke="#c97000"/>
+          <text x="222" y="745" fill="#666" font-size="11">Baş Editör eylemi</text>
+          <rect x="380" y="734" width="14" height="14" fill="#fff" stroke="#3b2a7a"/>
+          <text x="402" y="745" fill="#666" font-size="11">Ofis / sistem</text>
+        </svg>
+        <figcaption><strong>Şekil 1.</strong> Dört OJS aşaması boyunca Misafir Editör iş akışı: lavanta = ME eylemi, amber = Baş Editör eylemi, beyaz = editöryal ofis veya sistem.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+
+  <!-- ══ 6. ÖN İNCELEME ═══════════════════════════════════ -->
+  <div class="pg-sec" id="pg-s6-tr">
+    <div class="pg-sec-hd"><span class="pg-sec-num">6</span> Ön Editöryal İnceleme</div>
+    <div class="pg-sec-body">
+      <p>Özel sayı kuyruğunda yeni bir başvuru göründüğünde ilk göreviniz yapılandırılmış bir ön incelemedir; bu işlem genellikle <strong>üç iş günü içinde</strong> tamamlanır. Amaç, hakem zamanı talep edilmeden <em>önce</em> uyumu ve temel kaliteyi doğrulamaktır.</p>
+
+      <div class="pg-stage">
+        <div class="pg-stage-hd">
+          <div class="pg-stage-num">1</div>
+          <div class="pg-stage-title">Başvuruyu OJS'de açın</div>
+          <div class="pg-stage-tag">~ 2 dk</div>
+        </div>
+        <div class="pg-stage-body">
+          Panonuzdan başvuruyu seçin. Ön yazıyı (<em>Comments to the Editor</em>), özet ve giriş ile yöntem bölümlerini hızla okuyun. Başlık sayfasını yalnızca gerekli olduğunda açın — çift kör bütünlüğünü korumak için hakeme yönelik incelemeleriniz anonimleştirilmiş dosya üzerinden yürütülmelidir.
+        </div>
+      </div>
+
+      <div class="pg-stage">
+        <div class="pg-stage-hd">
+          <div class="pg-stage-num">2</div>
+          <div class="pg-stage-title">İnceleme listesini uygulayın</div>
+          <div class="pg-stage-tag">~ 15 dk</div>
+        </div>
+        <div class="pg-stage-body">
+          <ul>
+            <li><strong>Kapsam uyumu</strong> — makale tematik çağrıyla örtüşüyor mu?</li>
+            <li><strong>Makale türü</strong> — araştırma, derleme, analiz/vaka tabanlı veya vizyon makalesi olarak doğru mu beyan edilmiş?</li>
+            <li><strong>Yapılandırılmış özet</strong> — Amaç / Yöntem / Bulgular / Sonuç ile 150–250 sözcük arasında mı?</li>
+            <li><strong>Etik beyanı</strong> — etik kurul onayı veya yazılı etik davranış beyanı mevcut mu?</li>
+            <li><strong>Anonimleştirme</strong> — anonim makale dosyası yazar kimliğine ilişkin bilgilerden arındırılmış mı?</li>
+            <li><strong>Başlık sayfası</strong> — yazar bilgileri, ORCID, CRediT, ÇÇ, GenAI beyanını içeren ayrı dosya mevcut mu?</li>
+            <li><strong>Kaynaklar</strong> — APA 7, Latin alfabesinde, eksiksiz mi?</li>
+            <li><strong>Dil kalitesi</strong> — okunabilir akademik İngilizce mi?</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pg-stage">
+        <div class="pg-stage-hd">
+          <div class="pg-stage-num">3</div>
+          <div class="pg-stage-title">İnceleme sonucunu belirleyin</div>
+          <div class="pg-stage-tag">~ 5 dk</div>
+        </div>
+        <div class="pg-stage-body">
+          Üç olası sonuç:
+          <div class="pg-tbl-wrap">
+            <table>
+              <thead><tr><th>Sonuç</th><th>Ne zaman seçilir</th><th>Sonraki adım</th></tr></thead>
+              <tbody>
+                <tr><td><span class="badge-accept">Hakemliğe Yönlendir</span></td><td>Makale kapsam içinde, eksiksiz ve asgari kalite standartlarını karşılıyor.</td><td>Editöryal ofise iThenticate kontrolünü başlatması için bilgi verin; ardından hakem arayışına geçin.</td></tr>
+                <tr><td><span class="badge-minor">Düzeltme için İade</span></td><td>Birkaç gün içinde yazar tarafından giderilebilecek küçük eksiklikler — eksik başlık sayfası, etik beyanı, biçim kusurları gibi.</td><td>OJS mesajlaşması ile spesifik düzeltmeyi isteyin; hakem aramaya henüz geçmeyin.</td></tr>
+                <tr><td><span class="badge-reject">Masa Reddi Tavsiyesi</span></td><td>Açıkça kapsam dışı, akademik yayıncılık standartlarının çok altında veya etik açıdan sorunlu. <strong>Tavsiye sizden gelir; onayı Baş Editör verir.</strong></td><td>Baş Editöre kısa, gerekçeli bir not iletin; herhangi bir yazar bildirimi öncesinde onayı bekleyin.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="pg-note"><strong>Önemli.</strong> Ön incelemede bile Misafir Editör reddi tek başına sonlandırmaz. İnceleme notunuzu Baş Editöre iletin; masa reddi mektubunu Baş Editör imzalar. Bu uygulama hem dergiyi hem de Misafir Editörü olası itirazlara karşı korur.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ 7. HAKEM SEÇİMİ ═══════════════════════════════════ -->
+  <div class="pg-sec" id="pg-s7-tr">
+    <div class="pg-sec-hd"><span class="pg-sec-num">7</span> Hakem Seçimi ve Daveti</div>
+    <div class="pg-sec-body">
+      <p>Her makale için çift kör koşullarda <strong>en az iki bağımsız hakem</strong> gereklidir. Sayının kalitesi büyük ölçüde bu adıma bağlıdır; gerçekten ehil ve çıkar çatışmasız hakemleri belirlemeye zaman ayırın.</p>
+
+      <div class="pg-sub">7.1 &nbsp; Seçim ölçütleri</div>
+      <ul>
+        <li>Yalnızca geniş alanda değil, makalenin spesifik konusunda kanıtlanmış uzmanlık.</li>
+        <li>Aktif yayın geçmişi (genellikle son üç yıl içinde hakemli yayın).</li>
+        <li>Yazarlarla son üç yıl içinde ortak yazarlık, danışmanlık veya yakın işbirliği bulunmaması.</li>
+        <li>Yazarlarla aynı kurum veya bölümde olmamak.</li>
+        <li>Makalenin fonu, sponsoru veya ticari paydaşı ile bağı olmamak.</li>
+        <li>Mümkün olduğunda uluslararası çeşitliliği tercih etmek.</li>
+      </ul>
+
+      <div class="pg-sub">7.2 &nbsp; Hakem nereden bulunur</div>
+      <p>OJS, editöryal ofis tarafından sürdürülen ve düzenli güncellenen bir hakem veritabanı sunar. Bunun yanında dış adayları makalenin kaynakçasından, alanın güncel sayılarından, ORCID aramalarından veya kendi akademik ağınızdan da belirleyebilirsiniz. Veritabanında olmayan adaylar eklenebilir; uyum sürecine editöryal ofis destek verir.</p>
+
+      <div class="pg-sub">7.3 &nbsp; OJS'de hakem davet etmek</div>
+      <ol>
+        <li>Makalenin <strong>Review</strong> sekmesinden <em>Add Reviewer</em>'a tıklayın.</li>
+        <li>Veritabanında arayın veya hakemin adını ve e-postasını manuel olarak girin.</li>
+        <li><strong>Yanıt verme süresi</strong> (varsayılan 5 iş günü) ve <strong>değerlendirme süresi</strong> (davetin kabulünden itibaren 4 hafta) belirleyin.</li>
+        <li>Derginin standart davet şablonunu kullanın; uygunsa açılış cümlesini kişiselleştirin.</li>
+        <li>Onaylayın — OJS daveti otomatik olarak gönderir.</li>
+      </ol>
+
+      <div class="pg-info no-italic">Hakem aramaya başlamanızdan itibaren <strong>10 iş günü içinde her iki hakem kabulünü</strong> almayı hedefleyin. 5 iş günü içinde yanıt almazsanız OJS üzerinden nazik bir hatırlatma gönderin veya alternatif bir hakeme geçin.</div>
+
+      <div class="pg-sub">7.4 &nbsp; Davet öncesi çıkar çatışması kontrolü</div>
+      <ul>
+        <li>Hakemi yazar listesiyle karşılaştırın (ortak kurum, sık ortak yayın, yakın tarihli teşekkür var mı?).</li>
+        <li>Yazarın <em>hakem dışlama talebinde</em> bulunup bulunmadığını kontrol edin — bu talepler <em>Comments to the Editor</em> içinde görünür ve dikkate alınmalıdır.</li>
+        <li>Belirsizliği kısa bir editör notu olarak kayda geçirin.</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ══ 8. HAKEMLİK YÖNETİMİ ═════════════════════════════ -->
+  <div class="pg-sec" id="pg-s8-tr">
+    <div class="pg-sec-hd"><span class="pg-sec-num">8</span> Hakemlik Sürecinin Yönetimi</div>
+    <div class="pg-sec-body">
+      <p>Hakemler daveti kabul ettikten sonra rolünüz <strong>izleme ve nazik kolaylaştırmaya</strong> dönüşür. OJS panoları aktif değerlendirmelerin durumunu gösterir.</p>
+
+      <div class="pg-tbl-wrap">
+        <table>
+          <thead><tr><th>Geçen süre</th><th>Eylem</th></tr></thead>
+          <tbody>
+            <tr><td>14. gün (orta nokta)</td><td>Bir gecikme sezgisi varsa nazik bir kontrol mesajı gönderebilirsiniz; aksi takdirde hakemi rahat çalışmaya bırakın.</td></tr>
+            <tr><td>Bitiş tarihinden 3 gün önce</td><td>OJS otomatik hatırlatma gönderir. Alındığını doğrulayın.</td></tr>
+            <tr><td>Bitiş tarihi geçti</td><td>Kişisel bir takip mesajı gönderin. Gerekirse kısa bir uzatma teklif edin.</td></tr>
+            <tr><td>+ 7 gün gecikme, yanıt yok</td><td>Paralel olarak yedek hakem belirlemeye başlayın; yedek kabul vermeden orijinal davayı iptal etmeyin.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pg-sub">8.1 &nbsp; Raporları okumak</div>
+      <p>Her iki rapor geldiğinde dikkatle okuyup şunları değerlendirin:</p>
+      <ul>
+        <li>Her değerlendirmenin <strong>esaslı</strong> olup olmadığı — genel övgü veya ret yerine içerik, yöntem ve katkıyla gerçekten ilgilenip ilgilenmediği.</li>
+        <li>Hakemlerin temel sorunlarda <strong>uzlaştığı veya ayrıştığı</strong> noktalar. Belirgin bir ayrışma, üçüncü bir hakem davet edilmesini gerektirebilir (Baş Editör onayıyla).</li>
+        <li>Hakem yorumlarının <strong>saygılı ve yapıcı</strong> olup olmadığı. Bir rapor kişisel, küçümseyici veya profesyonellik dışı bir dil içeriyorsa yazara iletmeden önce Baş Editöre danışın; raporu içerik açısından değil yalnızca üslup açısından hafifçe düzeltebilirsiniz.</li>
+      </ul>
+
+      <div class="pg-note"><strong>Gizlilik.</strong> Hakem kimlikleri yazarlara hiçbir zaman açıklanmaz. Makaleler ve raporlar OJS dışına çıkmamalıdır — e-posta yönlendirme, ortak bulut klasörü gibi yollar kullanılmaz.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ 9. TAVSİYE ═══════════════════════════════════════ -->
+  <div class="pg-sec" id="pg-s9-tr">
+    <div class="pg-sec-hd"><span class="pg-sec-num">9</span> Baş Editöre Tavsiye</div>
+    <div class="pg-sec-body">
+      <p>Raporlar tamamlandığında OJS üzerinden <em>Make Recommendation</em> eylemini kullanarak tavsiyenizi kaydedersiniz. Dört seçenekten birini seçer ve özlü bir editöryal not eklersiniz.</p>
+
+      <div class="pg-tbl-wrap">
+        <table>
+          <thead><tr><th style="width:160px">Tavsiye</th><th>Anlamı</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge-accept">Kabul</span></td><td>Hakemler de siz de makaleyi neredeyse hiç ya da pek küçük bir düzeltmeyle yayına hazır bulursunuz.</td></tr>
+            <tr><td><span class="badge-minor">Minör Revizyon</span></td><td>Sınırlı, odaklı düzeltmelerden sonra yayımlanmaya değer; ikinci tur değerlendirme gerekmez.</td></tr>
+            <tr><td><span class="badge-major">Majör Revizyon</span></td><td>Önemli çalışma gerekli (analiz, çerçeve, ek veri, yeniden yapılandırma). Genellikle ikinci tur değerlendirme yapılır.</td></tr>
+            <tr><td><span class="badge-reject">Ret</span></td><td>Temel kusurlar var; revizyonla yayınlanabilir düzeye gelmesi muhtemel değil veya katkı yetersiz.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pg-sub">9.1 &nbsp; Editöryal notunuzun içermesi gerekenler</div>
+      <ul>
+        <li>Makalenin katkısının iki ila dört cümlelik <strong>özeti</strong>.</li>
+        <li>Hakem raporlarının kısa bir <strong>sentezi</strong> — uzlaşma ve ayrışma alanları.</li>
+        <li>Yazarın ele alması gereken en önemli sorunların <strong>öncelik sırasına göre listesi</strong>.</li>
+        <li><strong>Gerekçeli tavsiyeniz</strong> ve Baş Editör için varsa uyarılarınız.</li>
+      </ul>
+
+      <div class="pg-info no-italic">Hakem raporlarını yeniden anlatmaktan kaçının. Baş Editör raporları zaten okur; sizin notunuzun değeri raporları köprüleyen editöryal yargıda yatar.</div>
+
+      <div class="pg-sub">9.2 &nbsp; Baş Editörün onayı</div>
+      <p>Baş Editör tavsiyenizi onaylayabilir, ek değerlendirme isteyebilir veya değiştirebilir. Yazara iletilen resmi karar mektubu Baş Editör hesabından gönderilir; size de kopya gelir, böylece kayıtlarınız senkron kalır.</p>
+    </div>
+  </div>
+
+
+  <!-- ══ 10. REVİZYON ═════════════════════════════════════ -->
+  <div class="pg-sec" id="pg-s10-tr">
+    <div class="pg-sec-hd"><span class="pg-sec-num">10</span> Revizyon Süreci</div>
+    <div class="pg-sec-body">
+      <p>Minör veya Majör Revizyon kararı verilen makaleler için yazarlar, revize makaleyi ve <strong>madde madde yanıt mektubunu</strong> sunmak için <strong>15 günlük</strong> bir süreye sahiptir (talep üzerine uzatılabilir).</p>
+
+      <div class="pg-sub">10.1 &nbsp; Revize edilen başvurunun incelenmesi</div>
+      <ul>
+        <li>Revize makaleyi ve yanıt mektubunu yan yana açın.</li>
+        <li>Her hakem yorumunu yazarın yanıtıyla ve makaledeki ilgili değişiklikle eşleştirin.</li>
+        <li>Yazılı ama metne yansımamış, yüzeysel veya geçiştirici yanıtları işaretleyin.</li>
+      </ul>
+
+      <div class="pg-sub">10.2 &nbsp; İkinci tur değerlendirme ne zaman gönderilir</div>
+      <ul>
+        <li>Orijinal karar, esaslı yöntem veya analiz endişeleri taşıyan <strong>Majör Revizyon</strong> idiyse.</li>
+        <li>Bir hakem revize sürümü görmek istediğini açıkça belirttiyse.</li>
+        <li>Yazarın yanıtları, sorunların gerçekten çözülüp çözülmediği konusunda önemli bir belirsizlik bırakıyorsa.</li>
+      </ul>
+
+      <p>Minör Revizyon için ikinci tur değerlendirme genellikle gerekmez. Revize makaleyi siz okuyun ve güncellenmiş tavsiyenizi Baş Editöre iletin.</p>
+
+      <div class="pg-note"><strong>Kabul kararı sizin elinizde değildir.</strong> Revize makale mükemmel olsa bile resmi kabul Baş Editör tarafından kayıt altına alınır. Sizin işiniz, kabul tavsiyesini güvenle vermektir.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ 11. İLETİŞİM ═══════════════════════════════════ -->
+  <div class="pg-sec" id="pg-s11-tr">
+    <div class="pg-sec-hd"><span class="pg-sec-num">11</span> İletişim Protokolleri</div>
+    <div class="pg-sec-body">
+
+      <div class="pg-sub">11.1 &nbsp; Kanallar</div>
+      <div class="pg-tbl-wrap">
+        <table>
+          <thead><tr><th>Kanal</th><th>Kullanım amacı</th></tr></thead>
+          <tbody>
+            <tr><td>OJS mesajlaşması</td><td>Belirli bir makaleye ilişkin yazarlar ve hakemlerle yapılan tüm esaslı yazışmalar. Denetlenebilir bir kayıt oluşturur.</td></tr>
+            <tr><td>Baş Editöre e-posta</td><td>Stratejik tartışmalar, eskalasyonlar, çıkar çatışması durumları, itirazlar.</td></tr>
+            <tr><td>Yayın Müdürüne e-posta</td><td>Operasyonel konular — OJS erişimi, teknik sorunlar, eksik dosyalar, takvim.</td></tr>
+            <tr><td>Telefon / video</td><td>Editöryal planlama toplantıları; kayıtta kalması gereken makale-spesifik kararlar için kullanılmaz.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pg-sub">11.2 &nbsp; Üslup</div>
+      <ul>
+        <li>Saygılı ve akademik; yazarlar ve hakemler hakkında gündelik veya değer yargısı içeren ifadelerden kaçının.</li>
+        <li>Somut ve spesifik; numaralı hakem maddelerine, sayfa numaralarına veya bölüm başlıklarına atıfta bulunun.</li>
+        <li>Özlü — çoğu editöryal mesaj 200 sözcüğün altında kalır.</li>
+        <li>Varsayılan olarak İngilizce; editöryal ofisle iç koordinasyonda Türkçe kabul edilir.</li>
+      </ul>
+
+      <div class="pg-sub">11.3 &nbsp; Hiçbir zaman paylaşılmayacak olanlar</div>
+      <ul>
+        <li>Hakem kimlikleri (yazarlara).</li>
+        <li>Yazar kimlikleri (hakemlere; anonim dosyanın çağrıştırdıklarının ötesinde).</li>
+        <li>İç editöryal müzakereler (her iki tarafa).</li>
+        <li>Makale içeriği (editöryal halkanın dışında kimseyle).</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ══ 12. ÇIKAR ÇATIŞMASI ═══════════════════════════════ -->
+  <div class="pg-sec" id="pg-s12-tr">
+    <div class="pg-sec-hd"><span class="pg-sec-num">12</span> Çıkar Çatışması</div>
+    <div class="pg-sec-body">
+      <p>Misafir Editörler, regular editörlerle aynı çıkar çatışması standartlarına tâbidir; bunun yanında ek bir kuralı da kesin biçimde uygular: <strong>Yazdığınız, ortak yazarı olduğunuz veya esaslı biçimde danışmanlık verdiğiniz bir makaleyi, kendi özel sayınıza gelmiş olsa dahi, yürütemezsiniz.</strong></p>
+
+      <div class="pg-sub">12.1 &nbsp; Ne zaman çekilmek gerekir</div>
+      <ul>
+        <li>Başvurunun yazarı veya ortak yazarısınız.</li>
+        <li>Son üç yıl içinde yazarlardan biriyle danışmanlık ilişkiniz olmuş.</li>
+        <li>Bir yazarla aktif araştırma veya hibe işbirliğiniz var.</li>
+        <li>Yazar, kurumunuz veya bölümünüzdendir.</li>
+        <li>Aile, yakın arkadaşlık veya süregelen anlaşmazlık gibi kişisel bir ilişki yargınızı etkileyebilir.</li>
+        <li>Sonuçta finansal bir çıkarınız var.</li>
+      </ul>
+
+      <div class="pg-sub">12.2 &nbsp; Çekilme nasıl gerçekleşir</div>
+      <p>Baş Editöre yazılı olarak bildirim yapın. Makale bağımsız bir editöre — genellikle Baş Editör veya görevlendirilen bir yardımcı editöre — yeniden atanır ve yürütüldüğü süre boyunca OJS'de görünürlüğünüz kapanır. Sayıdaki diğer makaleleri yürütmeye devam edebilirsiniz.</p>
+
+      <div class="pg-info">PedPer'in çıkar çatışması çerçevesi COPE rehberini izler. Tam metin için bkz. <a href="https://pedagogicalperspective.com/index.php/pub/coistatement" target="_blank">PedPer ÇÇ Beyanı</a>.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ 13. ARAÇLAR ═══════════════════════════════════ -->
+  <div class="pg-sec" id="pg-s13-tr">
+    <div class="pg-sec-hd"><span class="pg-sec-num">13</span> Araçlar, Şablonlar ve Formlar</div>
+    <div class="pg-sec-body">
+      <p>İş akışı boyunca atıf yapılan standart PedPer materyalleri:</p>
+      <div class="pg-tbl-wrap">
+        <table>
+          <thead><tr><th>Kaynak</th><th>Konum</th></tr></thead>
+          <tbody>
+            <tr><td>PedPer Makale Şablonu</td><td><a href="https://pedagogicalperspective.com/index.php/pub/templates" target="_blank">Şablonlar sayfası</a></td></tr>
+            <tr><td>Yazar Rehberi</td><td><a href="https://pedagogicalperspective.com/index.php/pub/authorguidelines" target="_blank">Yazar Rehberi</a></td></tr>
+            <tr><td>Hakem Değerlendirme Politikası</td><td><a href="https://pedagogicalperspective.com/index.php/pub/peerreviewpolicy" target="_blank">Peer Review Policy</a></td></tr>
+            <tr><td>Hakem Rehberi</td><td><a href="https://pedagogicalperspective.com/index.php/pub/reviewerguidelines" target="_blank">Reviewer Guidelines</a></td></tr>
+            <tr><td>Yayın Etiği</td><td><a href="https://pedagogicalperspective.com/index.php/pub/publicationethics" target="_blank">Publication Ethics</a></td></tr>
+            <tr><td>Tematik Sayı Politikası</td><td><a href="https://pedagogicalperspective.com/index.php/pub/thematicissuepolicy" target="_blank">Thematic Issue Policy</a></td></tr>
+            <tr><td>Çıkar Çatışması Beyanı</td><td><a href="https://pedagogicalperspective.com/index.php/pub/coistatement" target="_blank">COI Statement</a></td></tr>
+            <tr><td>Editöryal Değerlendirme Raporu (şablon)</td><td>Yayın Müdürü tarafından ayrıca sağlanır.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pg-info no-italic">Belirli bir aşamada hangi formu veya şablonu kullanacağınızdan emin değilseniz Yayın Müdürüne danışın — her Misafir Editörün operasyonel konular için tek bir muhatabı vardır.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ 14. HIZLI BAŞVURU ═════════════════════════════ -->
+  <div class="pg-sec" id="pg-s14-tr">
+    <div class="pg-sec-hd"><span class="pg-sec-num">14</span> OJS Hızlı Başvuru Kartı</div>
+    <div class="pg-sec-body">
+      <p>OJS arayüzünde sık kullanılan eylemler nereden gerçekleştirilir:</p>
+      <div class="pg-ref-grid">
+        <div class="pg-ref-card"><div class="rk">Atanan makaleler</div><div class="rv">Dashboard → My Assigned</div></div>
+        <div class="pg-ref-card"><div class="rk">Makale dosyaları</div><div class="rv">Submission sekmesi → Files paneli</div></div>
+        <div class="pg-ref-card"><div class="rk">Ön yazıyı oku</div><div class="rv">Submission → Comments to the Editor</div></div>
+        <div class="pg-ref-card"><div class="rk">Hakem ekle</div><div class="rv">Review sekmesi → Add Reviewer</div></div>
+        <div class="pg-ref-card"><div class="rk">Hatırlatma gönder</div><div class="rv">Review sekmesi → Send Reminder (zarf simgesi)</div></div>
+        <div class="pg-ref-card"><div class="rk">Hakem raporlarını oku</div><div class="rv">Review sekmesi → Reviewer kartı → Read Review</div></div>
+        <div class="pg-ref-card"><div class="rk">Tavsiye gir</div><div class="rv">Review sekmesi → Make Recommendation</div></div>
+        <div class="pg-ref-card"><div class="rk">Yazara mesaj</div><div class="rv">Submission → Discussions → Add Discussion</div></div>
+        <div class="pg-ref-card"><div class="rk">Hakeme mesaj</div><div class="rv">Reviewer kartı → Email Reviewer</div></div>
+        <div class="pg-ref-card"><div class="rk">Revize edilen başvuru</div><div class="rv">Review sekmesi → Revisions bölümü</div></div>
+        <div class="pg-ref-card"><div class="rk">Editör notları (özel)</div><div class="rv">Submission → Editor Discussion</div></div>
+        <div class="pg-ref-card"><div class="rk">Aktivite kaydı</div><div class="rv">Submission → Activity sekmesi</div></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══ 15. İLETİŞİM ═══════════════════════════════════ -->
+  <div class="pg-sec" id="pg-s15-tr">
+    <div class="pg-sec-hd"><span class="pg-sec-num">15</span> İletişim ve Destek</div>
+    <div class="pg-sec-body">
+      <div class="pg-tbl-wrap">
+        <table>
+          <thead><tr><th>Konu</th><th>İletişim</th></tr></thead>
+          <tbody>
+            <tr><td>Stratejik editöryal sorular, kararlar, çıkar çatışmaları</td><td>Baş Editör — <a href="mailto:editor@pedagogicalperspective.com">editor@pedagogicalperspective.com</a></td></tr>
+            <tr><td>OJS erişimi, teknik sorunlar, takvim, şablonlar</td><td>Yayın Müdürü — <a href="mailto:info@pedagogicalperspective.com">info@pedagogicalperspective.com</a></td></tr>
+            <tr><td>Genel dergi bilgisi</td><td><a href="https://pedagogicalperspective.com" target="_blank">pedagogicalperspective.com</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pg-info no-italic">Yanıt süresi hedefleri: Yayın Müdürü bir iş günü içinde; Baş Editör rutin konular için üç iş günü içinde, zaman kritik kararlar için daha kısa sürede.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ FOOTER ═══════════════════════════════════════ -->
+  <div class="pg-foot">
+    <div class="pf-t">Pedagogical Perspective</div>
+    <div class="pf-s">Özel Sayı · Cilt 5, Sayı 3 · Aralık 2026</div>
+    <div class="pf-l">eISSN 2822-4841 &nbsp;·&nbsp; <a href="https://pedagogicalperspective.com">www.pedagogicalperspective.com</a></div>
+  </div>
+
+</div>
+
+<div class="pg-wrap" data-lang="en">
+
+  <!-- HERO -->
+  <div class="pg-hero">
+    <div class="pg-eyebrow">Pedagogical Perspective &nbsp;·&nbsp; Special Issue</div>
+    <h1>Guest Editor Workflow Guide</h1>
+    <div class="pg-sub" style="border:none;margin:0;padding:0;color:#c9c0f0;font-size:13px;font-weight:400;letter-spacing:1px;">
+      Editorial process in OJS &nbsp;·&nbsp; Roles &amp; responsibilities &nbsp;·&nbsp; Step-by-step
+    </div>
+  </div>
+
+  <!-- INFO STRIP -->
+  <div class="pg-strip">
+    <div class="sc"><div class="sl">Issue</div><div class="sv">Vol. 5, No. 3</div></div>
+    <div class="sc"><div class="sl">Publication</div><div class="sv">December 2026</div></div>
+    <div class="sc"><div class="sl">Review Model</div><div class="sv">Double-Blind</div></div>
+    <div class="sc"><div class="sl">Final Decision</div><div class="sv">Editor-in-Chief</div></div>
+  </div>
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="pg-toc">
+    <div class="pg-toc-title">Contents</div>
+    <ol>
+      <li><a href="#pg-s1-en">Welcome &amp; Role Overview</a></li>
+      <li><a href="#pg-s2-en">Authority &amp; Boundaries</a></li>
+      <li><a href="#pg-s3-en">OJS Access &amp; Setup</a></li>
+      <li><a href="#pg-s4-en">Special Issue Timeline</a></li>
+      <li><a href="#pg-s5-en">End-to-End Workflow</a></li>
+      <li><a href="#pg-s6-en">Initial Editorial Screening</a></li>
+      <li><a href="#pg-s7-en">Reviewer Selection &amp; Invitation</a></li>
+      <li><a href="#pg-s8-en">Managing the Peer Review</a></li>
+      <li><a href="#pg-s9-en">Recommendation to the Editor-in-Chief</a></li>
+      <li><a href="#pg-s10-en">Revision Cycle</a></li>
+      <li><a href="#pg-s11-en">Communication Protocols</a></li>
+      <li><a href="#pg-s12-en">Conflict of Interest</a></li>
+      <li><a href="#pg-s13-en">Tools, Templates &amp; Forms</a></li>
+      <li><a href="#pg-s14-en">OJS Quick Reference Card</a></li>
+      <li><a href="#pg-s15-en">Contact &amp; Support</a></li>
+    </ol>
+  </div>
+
+
+  <!-- ══ 1. WELCOME & ROLE OVERVIEW ═══════════════════════════════ -->
+  <div class="pg-sec" id="pg-s1-en">
+    <div class="pg-sec-hd"><span class="pg-sec-num">1</span> Welcome &amp; Role Overview</div>
+    <div class="pg-sec-body">
+      <p>Welcome to <strong>Pedagogical Perspective (PedPer)</strong>. As a Guest Editor for the upcoming thematic issue (<strong>Vol. 5, No. 3 — December 2026</strong>), you play a central role in shaping a focused, high-quality contribution to the field of education. This guide describes how editorial work is organised in our Open Journal Systems (OJS) platform and what is expected of you at each stage.</p>
+
+      <p>A Guest Editor at PedPer is responsible for the <strong>scholarly direction</strong> of the special issue and the <strong>operational management</strong> of submissions assigned to it. You coordinate authors, identify and invite suitable reviewers, monitor the peer review process, and prepare a recommendation for each manuscript. The <strong>final acceptance decision rests with the Editor-in-Chief</strong>, ensuring consistency with the journal's editorial standards.</p>
+
+      <div class="pg-info">All thematic issue submissions follow the same <strong>double-blind peer review</strong> standards as regular submissions. There is no reduction or modification of review rigour for special issues.</div>
+
+      <div class="pg-sub">Why this guide exists</div>
+      <p>It is intended to give Guest Editors a single, predictable reference covering: how the OJS workflow is structured, where each editorial action takes place, how decisions are routed, and how to communicate with authors, reviewers, and the editorial office. Use it both during onboarding and as an everyday reference throughout the issue lifecycle.</p>
+    </div>
+  </div>
+
+
+  <!-- ══ 2. AUTHORITY & BOUNDARIES ═══════════════════════════════ -->
+  <div class="pg-sec" id="pg-s2-en">
+    <div class="pg-sec-hd"><span class="pg-sec-num">2</span> Authority &amp; Boundaries</div>
+    <div class="pg-sec-body">
+      <p>Editorial authority in a thematic issue is shared between Guest Editors and the Editor-in-Chief. The split below clarifies what falls within your remit and what is reserved for the Editor-in-Chief.</p>
+
+      <div class="pg-role-grid">
+        <div class="pg-role-col pg-role-can">
+          <h4>Guest Editor — Can</h4>
+          <ul>
+            <li>Define the thematic scope and call-for-papers content</li>
+            <li>Conduct initial screening (desk review) for scope, originality, and manuscript completeness</li>
+            <li>Recommend desk-rejection of manifestly out-of-scope manuscripts</li>
+            <li>Identify and invite qualified, independent reviewers via OJS</li>
+            <li>Send reminders and follow up on reviewer commitments</li>
+            <li>Read and synthesise reviewer reports</li>
+            <li>Submit a recommendation (Accept / Minor / Major / Reject) with editorial reasoning</li>
+            <li>Review revised manuscripts and assess responsiveness to reviewer comments</li>
+            <li>Coordinate the order of articles and the introductory editorial</li>
+          </ul>
+        </div>
+        <div class="pg-role-col pg-role-cant">
+          <h4>Guest Editor — Cannot</h4>
+          <ul>
+            <li>Make the final acceptance, rejection, or revision decision</li>
+            <li>Override or bypass the iThenticate similarity check</li>
+            <li>Handle a manuscript where a personal, institutional, or academic conflict exists</li>
+            <li>Author or co-author papers in their own special issue without recusal arrangements</li>
+            <li>Share manuscript files, reviewer identities, or reports outside OJS</li>
+            <li>Modify journal policies, editorial standards, or review thresholds</li>
+            <li>Issue a DOI, schedule production, or publish the issue independently</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pg-note"><strong>Final decision-making.</strong> The <strong>Editor-in-Chief</strong> issues the binding decision letter for every manuscript. Your role is to provide a well-supported recommendation; the Editor-in-Chief reviews your reasoning together with the reports and confirms or adjusts the outcome.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ 3. OJS ACCESS & SETUP ═══════════════════════════════════ -->
+  <div class="pg-sec" id="pg-s3-en">
+    <div class="pg-sec-hd"><span class="pg-sec-num">3</span> OJS Access &amp; Setup</div>
+    <div class="pg-sec-body">
+
+      <div class="pg-sub">3.1 &nbsp; Account creation</div>
+      <p>If you do not yet have a PedPer OJS account, register at <a href="https://pedagogicalperspective.com/index.php/pub/user/register" target="_blank">pedagogicalperspective.com/user/register</a>. Use your institutional email and provide your ORCID iD. Notify the Managing Editor once your account exists; only then can your role be elevated.</p>
+
+      <div class="pg-sub">3.2 &nbsp; Role assignment</div>
+      <p>The Editor-in-Chief assigns you the <strong>Section Editor</strong> role within OJS, scoped to the special issue's section. This grants the permissions needed to handle assigned manuscripts. The role is granted for the duration of the issue lifecycle and removed afterwards.</p>
+
+      <div class="pg-tbl-wrap">
+        <table>
+          <thead><tr><th>OJS Role</th><th>What it lets you do</th></tr></thead>
+          <tbody>
+            <tr><td>Section Editor (Guest Editor)</td><td>View assigned submissions; invite reviewers; read review reports; record a recommendation; communicate with authors via OJS messaging.</td></tr>
+            <tr><td>Reviewer</td><td>Not your default role for handling. You may also hold this role separately for other journals.</td></tr>
+            <tr><td>Editor / Editor-in-Chief</td><td>Reserved for journal leadership; finalises decisions and triggers production.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pg-sub">3.3 &nbsp; First login checklist</div>
+      <ul>
+        <li>Confirm your <strong>profile</strong> is complete: name, affiliation, ORCID, reviewing interests, languages.</li>
+        <li>Add a <strong>signature block</strong> in your OJS profile for outgoing emails.</li>
+        <li>Verify <strong>notification preferences</strong> so you receive reviewer responses and revision uploads promptly.</li>
+        <li>Bookmark the <a href="https://pedagogicalperspective.com/index.php/pub/login" target="_blank">login URL</a> and the editorial dashboard.</li>
+      </ul>
+
+      <div class="pg-info no-italic">If anything feels unclear in the OJS interface, do not improvise — contact the Managing Editor at <a href="mailto:info@pedagogicalperspective.com">info@pedagogicalperspective.com</a>. Many actions in OJS trigger automated emails to authors and reviewers.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ 4. SPECIAL ISSUE TIMELINE ═══════════════════════════════ -->
+  <div class="pg-sec" id="pg-s4-en">
+    <div class="pg-sec-hd"><span class="pg-sec-num">4</span> Special Issue Timeline</div>
+    <div class="pg-sec-body">
+      <p>The Vol. 5, No. 3 (December 2026) issue follows the milestones below. Dates may be adjusted by mutual agreement with the Editor-in-Chief; deviations should be reported as soon as they appear likely.</p>
+
+      <div class="pg-timeline">
+        <div class="pg-tl-row">
+          <div class="pg-tl-label">Issue Launch <span class="pg-tl-tag">M-9</span></div>
+          <div class="pg-tl-body">Call-for-papers published; thematic scope and submission window announced on the journal website and on academic networks.</div>
+        </div>
+        <div class="pg-tl-row">
+          <div class="pg-tl-label">Submission Window <span class="pg-tl-tag">≈ 12 wks</span></div>
+          <div class="pg-tl-body">Authors submit through OJS, selecting the special issue section. Submissions are visible to Guest Editors as they arrive.</div>
+        </div>
+        <div class="pg-tl-row">
+          <div class="pg-tl-label">Initial Screening <span class="pg-tl-tag">≤ 3 days/MS</span></div>
+          <div class="pg-tl-body">Scope, completeness, and ethics declarations checked. Manifestly unsuitable submissions are returned promptly.</div>
+        </div>
+        <div class="pg-tl-row">
+          <div class="pg-tl-label">Similarity Screening</div>
+          <div class="pg-tl-body">iThenticate report generated by the editorial office before the manuscript is sent for review.</div>
+        </div>
+        <div class="pg-tl-row">
+          <div class="pg-tl-label">External Peer Review <span class="pg-tl-tag">≤ 4 wks</span></div>
+          <div class="pg-tl-body">Two independent reviewers under double-blind conditions. Reviewer selection and reminders managed by the Guest Editor.</div>
+        </div>
+        <div class="pg-tl-row">
+          <div class="pg-tl-label">GE Recommendation</div>
+          <div class="pg-tl-body">Guest Editor records a structured recommendation with reasoning and forwards to the Editor-in-Chief.</div>
+        </div>
+        <div class="pg-tl-row">
+          <div class="pg-tl-label">EiC Decision</div>
+          <div class="pg-tl-body">Editor-in-Chief reviews reports and recommendation; issues the formal decision via OJS.</div>
+        </div>
+        <div class="pg-tl-row">
+          <div class="pg-tl-label">Author Revision <span class="pg-tl-tag">15 days</span></div>
+          <div class="pg-tl-body">Revised manuscript with point-by-point response. Extendable on request. Major revisions may go for a second review round.</div>
+        </div>
+        <div class="pg-tl-row">
+          <div class="pg-tl-label">Copy-edit &amp; Typesetting</div>
+          <div class="pg-tl-body">Handled by the editorial office once final acceptance is recorded by the Editor-in-Chief.</div>
+        </div>
+        <div class="pg-tl-row">
+          <div class="pg-tl-label">Issue Publication <span class="pg-tl-tag">Dec 2026</span></div>
+          <div class="pg-tl-body">Issue assembly, DOI registration, publication on the journal website, and dissemination.</div>
+        </div>
+      </div>
+
+      <div class="pg-info">M-9 means "nine months before publication". The exact calendar dates for each milestone will be confirmed by the Editor-in-Chief and circulated separately as a working schedule.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ 5. END-TO-END WORKFLOW ══════════════════════════════════ -->
+  <div class="pg-sec" id="pg-s5-en">
+    <div class="pg-sec-hd"><span class="pg-sec-num">5</span> End-to-End Workflow</div>
+    <div class="pg-sec-body">
+      <p>OJS organises every manuscript into four sequential stages. Guest Editors are most active in <strong>Stage 1 (Submission)</strong> and <strong>Stage 2 (Review)</strong>; the editorial office handles <strong>Stage 3 (Copyediting)</strong> and <strong>Stage 4 (Production)</strong> after final acceptance.</p>
+
+      <!-- Workflow Diagram -->
+      <figure class="pg-figure">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 760" width="100%" font-family="'Segoe UI', Arial, sans-serif" style="display:block;max-width:580px;margin:0 auto;">
+          <defs>
+            <marker id="ge-arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#3b2a7a"/></marker>
+            <marker id="ge-arr-gold" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#c97000"/></marker>
+            <filter id="ge-sh"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#3b2a7a" flood-opacity="0.12"/></filter>
+          </defs>
+          <rect width="580" height="760" fill="#fafaf9"/>
+          <rect x="0" y="0" width="5" height="760" fill="#3b2a7a"/>
+
+          <!-- Stage 1 banner -->
+          <rect x="20" y="20" width="540" height="30" rx="4" fill="#3b2a7a"/>
+          <text x="290" y="40" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">STAGE 1 · SUBMISSION</text>
+
+          <!-- New Submission -->
+          <rect x="180" y="62" width="220" height="42" rx="6" fill="#fff" stroke="#3b2a7a" stroke-width="1.6" filter="url(#ge-sh)"/>
+          <text x="290" y="80" text-anchor="middle" fill="#3b2a7a" font-size="12" font-weight="700">New Submission</text>
+          <text x="290" y="96" text-anchor="middle" fill="#666" font-size="10.5">author uploads via OJS</text>
+          <line x1="290" y1="104" x2="290" y2="124" stroke="#3b2a7a" stroke-width="1.8" marker-end="url(#ge-arr)"/>
+
+          <!-- Initial Screening (GE) -->
+          <rect x="160" y="126" width="260" height="46" rx="6" fill="#ede9f8" stroke="#5c4db1" stroke-width="1.6" filter="url(#ge-sh)"/>
+          <text x="290" y="145" text-anchor="middle" fill="#3b2a7a" font-size="12" font-weight="700">Initial Editorial Screening</text>
+          <text x="290" y="161" text-anchor="middle" fill="#666" font-size="10.5">Guest Editor · scope &amp; completeness</text>
+          <line x1="290" y1="172" x2="290" y2="192" stroke="#3b2a7a" stroke-width="1.8" marker-end="url(#ge-arr)"/>
+
+          <!-- Similarity Check -->
+          <rect x="180" y="194" width="220" height="42" rx="6" fill="#fff" stroke="#3b2a7a" stroke-width="1.6"/>
+          <text x="290" y="212" text-anchor="middle" fill="#3b2a7a" font-size="12" font-weight="700">iThenticate Check</text>
+          <text x="290" y="228" text-anchor="middle" fill="#666" font-size="10.5">editorial office</text>
+          <line x1="290" y1="236" x2="290" y2="256" stroke="#3b2a7a" stroke-width="1.8" marker-end="url(#ge-arr)"/>
+
+          <!-- Stage 2 banner -->
+          <rect x="20" y="258" width="540" height="30" rx="4" fill="#3b2a7a"/>
+          <text x="290" y="278" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">STAGE 2 · REVIEW</text>
+
+          <!-- Reviewer Assignment -->
+          <rect x="160" y="300" width="260" height="46" rx="6" fill="#ede9f8" stroke="#5c4db1" stroke-width="1.6" filter="url(#ge-sh)"/>
+          <text x="290" y="319" text-anchor="middle" fill="#3b2a7a" font-size="12" font-weight="700">Reviewer Selection &amp; Invitation</text>
+          <text x="290" y="335" text-anchor="middle" fill="#666" font-size="10.5">Guest Editor · ≥ 2 reviewers</text>
+          <line x1="290" y1="346" x2="290" y2="366" stroke="#3b2a7a" stroke-width="1.8" marker-end="url(#ge-arr)"/>
+
+          <!-- Double-Blind Review -->
+          <rect x="180" y="368" width="220" height="42" rx="6" fill="#fff" stroke="#3b2a7a" stroke-width="1.6"/>
+          <text x="290" y="386" text-anchor="middle" fill="#3b2a7a" font-size="12" font-weight="700">Double-Blind Review</text>
+          <text x="290" y="402" text-anchor="middle" fill="#666" font-size="10.5">≤ 4 weeks target</text>
+          <line x1="290" y1="410" x2="290" y2="430" stroke="#3b2a7a" stroke-width="1.8" marker-end="url(#ge-arr)"/>
+
+          <!-- GE Recommendation -->
+          <rect x="160" y="432" width="260" height="46" rx="6" fill="#ede9f8" stroke="#5c4db1" stroke-width="1.6" filter="url(#ge-sh)"/>
+          <text x="290" y="451" text-anchor="middle" fill="#3b2a7a" font-size="12" font-weight="700">Recommendation</text>
+          <text x="290" y="467" text-anchor="middle" fill="#666" font-size="10.5">Guest Editor → Editor-in-Chief</text>
+          <line x1="290" y1="478" x2="290" y2="498" stroke="#c97000" stroke-width="1.8" marker-end="url(#ge-arr-gold)"/>
+
+          <!-- EiC Decision -->
+          <rect x="180" y="500" width="220" height="46" rx="6" fill="#fff8e6" stroke="#c97000" stroke-width="1.8" filter="url(#ge-sh)"/>
+          <text x="290" y="519" text-anchor="middle" fill="#7a4400" font-size="12" font-weight="700">Editor-in-Chief Decision</text>
+          <text x="290" y="535" text-anchor="middle" fill="#7a4400" font-size="10.5">Accept · Minor · Major · Reject</text>
+          <line x1="290" y1="546" x2="290" y2="566" stroke="#3b2a7a" stroke-width="1.8" marker-end="url(#ge-arr)"/>
+
+          <!-- Author Revision -->
+          <rect x="180" y="568" width="220" height="42" rx="6" fill="#fff" stroke="#3b2a7a" stroke-width="1.6"/>
+          <text x="290" y="586" text-anchor="middle" fill="#3b2a7a" font-size="12" font-weight="700">Author Revision · 15 d</text>
+          <text x="290" y="602" text-anchor="middle" fill="#666" font-size="10.5">point-by-point response</text>
+          <line x1="290" y1="610" x2="290" y2="630" stroke="#3b2a7a" stroke-width="1.8" marker-end="url(#ge-arr)"/>
+
+          <!-- Stage 3-4 banner -->
+          <rect x="20" y="632" width="540" height="30" rx="4" fill="#3b2a7a"/>
+          <text x="290" y="652" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">STAGE 3 · COPYEDIT &nbsp;|&nbsp; STAGE 4 · PRODUCTION</text>
+
+          <!-- Production -->
+          <rect x="180" y="676" width="220" height="42" rx="6" fill="#fff" stroke="#3b2a7a" stroke-width="1.6"/>
+          <text x="290" y="694" text-anchor="middle" fill="#3b2a7a" font-size="12" font-weight="700">Editorial Office</text>
+          <text x="290" y="710" text-anchor="middle" fill="#666" font-size="10.5">copy-edit · typeset · publish</text>
+
+          <!-- Legend -->
+          <rect x="20" y="734" width="14" height="14" fill="#ede9f8" stroke="#5c4db1"/>
+          <text x="42" y="745" fill="#666" font-size="11">Guest Editor action</text>
+          <rect x="180" y="734" width="14" height="14" fill="#fff8e6" stroke="#c97000"/>
+          <text x="202" y="745" fill="#666" font-size="11">Editor-in-Chief action</text>
+          <rect x="360" y="734" width="14" height="14" fill="#fff" stroke="#3b2a7a"/>
+          <text x="382" y="745" fill="#666" font-size="11">Editorial office / system</text>
+        </svg>
+        <figcaption><strong>Figure 1.</strong> Guest Editor workflow across the four OJS stages, showing where the Guest Editor acts (lavender), where the Editor-in-Chief acts (amber), and where the editorial office or system acts (white).</figcaption>
+      </figure>
+    </div>
+  </div>
+
+
+  <!-- ══ 6. INITIAL EDITORIAL SCREENING ═══════════════════════════ -->
+  <div class="pg-sec" id="pg-s6-en">
+    <div class="pg-sec-hd"><span class="pg-sec-num">6</span> Initial Editorial Screening</div>
+    <div class="pg-sec-body">
+      <p>When a new manuscript appears in the special issue queue, your first task is a structured screening — typically completed within <strong>three working days</strong>. The aim is to confirm fit and basic quality <em>before</em> reviewer time is requested.</p>
+
+      <div class="pg-stage">
+        <div class="pg-stage-hd">
+          <div class="pg-stage-num">1</div>
+          <div class="pg-stage-title">Open the submission in OJS</div>
+          <div class="pg-stage-tag">~ 2 min</div>
+        </div>
+        <div class="pg-stage-body">
+          From your dashboard select the submission. Read the cover letter (in <em>Comments to the Editor</em>), the abstract, and skim the introduction and methods. Open the title page only if absolutely necessary — note that for double-blind integrity, your reviewer-facing engagement should rely on the anonymised manuscript.
+        </div>
+      </div>
+
+      <div class="pg-stage">
+        <div class="pg-stage-hd">
+          <div class="pg-stage-num">2</div>
+          <div class="pg-stage-title">Apply the screening checklist</div>
+          <div class="pg-stage-tag">~ 15 min</div>
+        </div>
+        <div class="pg-stage-body">
+          <ul>
+            <li><strong>Scope fit</strong> — does the manuscript address the thematic call?</li>
+            <li><strong>Article type</strong> — research, review, analysis/case-based, or vision paper, declared correctly?</li>
+            <li><strong>Structured abstract</strong> — 150–250 words with Purpose / Method / Findings / Conclusion?</li>
+            <li><strong>Ethics statement</strong> — committee approval or written ethical conduct declaration present?</li>
+            <li><strong>Anonymisation</strong> — anonymised manuscript free of author-identifying details?</li>
+            <li><strong>Title page</strong> — separate file with full author details, ORCID, CRediT, COI, GenAI disclosure?</li>
+            <li><strong>References</strong> — APA 7, in Roman script, complete?</li>
+            <li><strong>Language quality</strong> — readable academic English?</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pg-stage">
+        <div class="pg-stage-hd">
+          <div class="pg-stage-num">3</div>
+          <div class="pg-stage-title">Decide outcome of screening</div>
+          <div class="pg-stage-tag">~ 5 min</div>
+        </div>
+        <div class="pg-stage-body">
+          Three possible outcomes:
+          <div class="pg-tbl-wrap">
+            <table>
+              <thead><tr><th>Outcome</th><th>When to choose</th><th>Next step</th></tr></thead>
+              <tbody>
+                <tr><td><span class="badge-accept">Forward to Review</span></td><td>Manuscript is in scope, complete, and meets minimum quality standards.</td><td>Notify the editorial office to run iThenticate, then begin reviewer selection.</td></tr>
+                <tr><td><span class="badge-minor">Return for Correction</span></td><td>Minor issues — missing title page, missing ethics statement, formatting gaps — that can be fixed by the author within a few days.</td><td>Use OJS messaging to request the specific correction; do not begin reviewer search.</td></tr>
+                <tr><td><span class="badge-reject">Recommend Desk-Reject</span></td><td>Manifestly out of scope, far below academic publishing standards, or ethical concerns. <strong>You recommend; the Editor-in-Chief signs off.</strong></td><td>Submit a brief reasoned note to the Editor-in-Chief; await confirmation before any author communication.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="pg-note"><strong>Important.</strong> Even at screening, the Guest Editor does not finalise a reject. Forward your screening note to the Editor-in-Chief, who issues the desk-rejection letter. This protects the journal and the Guest Editor in case of appeals.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ 7. REVIEWER SELECTION & INVITATION ═══════════════════════ -->
+  <div class="pg-sec" id="pg-s7-en">
+    <div class="pg-sec-hd"><span class="pg-sec-num">7</span> Reviewer Selection &amp; Invitation</div>
+    <div class="pg-sec-body">
+      <p>Each manuscript requires <strong>at least two independent reviewers</strong> under double-blind conditions. The quality of the issue depends heavily on this step — invest time in identifying genuinely qualified, conflict-free reviewers.</p>
+
+      <div class="pg-sub">7.1 &nbsp; Selection criteria</div>
+      <ul>
+        <li>Demonstrable expertise in the manuscript's specific topic, not just the broader field.</li>
+        <li>Active publication record (typically peer-reviewed work in the past three years).</li>
+        <li>No co-authorship, supervision, or close collaboration with the manuscript's authors in the past three years.</li>
+        <li>Not affiliated with the same institution or department as any author.</li>
+        <li>Not a member of the manuscript's funder, sponsor, or commercial stakeholder.</li>
+        <li>Prefer international diversity where possible.</li>
+      </ul>
+
+      <div class="pg-sub">7.2 &nbsp; Where to find reviewers</div>
+      <p>OJS offers an internal reviewer database that the editorial office maintains and curates. You may also identify external candidates through the manuscript's reference list, recent journal issues in the topic area, ORCID search, or your own network. Candidates outside the OJS database can be added — the editorial office will help with onboarding.</p>
+
+      <div class="pg-sub">7.3 &nbsp; Inviting reviewers in OJS</div>
+      <ol>
+        <li>From the manuscript's <strong>Review</strong> tab, click <em>Add Reviewer</em>.</li>
+        <li>Search the database, or enter the reviewer's name and email manually.</li>
+        <li>Set a <strong>response deadline</strong> (5 business days is journal default) and a <strong>review deadline</strong> (4 weeks from acceptance of invitation).</li>
+        <li>Use the journal's standard invitation template; personalise the opening line where appropriate.</li>
+        <li>Confirm — OJS sends the invitation automatically.</li>
+      </ol>
+
+      <div class="pg-info no-italic">Aim to secure <strong>both reviewer acceptances within 10 business days</strong> of starting the search. If you have not received a response within 5 business days, send a polite reminder via OJS or move to an alternative reviewer.</div>
+
+      <div class="pg-sub">7.4 &nbsp; Conflict checks before sending the invitation</div>
+      <ul>
+        <li>Cross-check the reviewer against the author list (any common institution, frequent co-publication, recent acknowledgments?).</li>
+        <li>Check whether the author submitted a <em>reviewer exclusion request</em> — these are visible in <em>Comments to the Editor</em> and must be respected.</li>
+        <li>Document any uncertainty briefly in your editor notes.</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ══ 8. MANAGING THE PEER REVIEW ══════════════════════════════ -->
+  <div class="pg-sec" id="pg-s8-en">
+    <div class="pg-sec-hd"><span class="pg-sec-num">8</span> Managing the Peer Review</div>
+    <div class="pg-sec-body">
+      <p>Once reviewers have accepted, your role becomes one of <strong>monitoring and gentle facilitation</strong>. OJS dashboards show the status of every active review.</p>
+
+      <div class="pg-tbl-wrap">
+        <table>
+          <thead><tr><th>Time elapsed</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>Day 14 (mid-point)</td><td>Optional polite check-in if you sense a delay; otherwise let the reviewer work.</td></tr>
+            <tr><td>3 days before deadline</td><td>OJS sends an automatic reminder. Confirm it was received.</td></tr>
+            <tr><td>Deadline passed</td><td>Send a personal follow-up. Offer a short extension if needed.</td></tr>
+            <tr><td>+ 7 days late, no response</td><td>Begin identifying a replacement reviewer in parallel; do not cancel the original until the replacement has accepted.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pg-sub">8.1 &nbsp; Reading the reports</div>
+      <p>When both reports are in, read them carefully and evaluate:</p>
+      <ul>
+        <li>Whether each review is <strong>substantive</strong> — engaging with content, methods, and contribution rather than offering only generic praise or rejection.</li>
+        <li>Whether reviewers <strong>agree or diverge</strong> on key issues. Marked divergence may justify inviting a third reviewer (with Editor-in-Chief approval).</li>
+        <li>Whether reviewer comments are <strong>respectful and constructive</strong>. If a report contains personal, dismissive, or unprofessional language, consult the Editor-in-Chief before sharing it with the author; you may lightly edit such reports for tone, never for substance.</li>
+      </ul>
+
+      <div class="pg-note"><strong>Confidentiality.</strong> Reviewer identities are never disclosed to authors. Manuscripts and reports must not leave OJS — no email forwarding, no shared cloud folders.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ 9. RECOMMENDATION TO THE EDITOR-IN-CHIEF ═══════════════ -->
+  <div class="pg-sec" id="pg-s9-en">
+    <div class="pg-sec-hd"><span class="pg-sec-num">9</span> Recommendation to the Editor-in-Chief</div>
+    <div class="pg-sec-body">
+      <p>When reports are complete, you record a recommendation in OJS using the <em>Make Recommendation</em> action. Choose one of four options and accompany it with a concise editorial note.</p>
+
+      <div class="pg-tbl-wrap">
+        <table>
+          <thead><tr><th style="width:160px">Recommendation</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge-accept">Accept</span></td><td>Reviewers and you both judge the manuscript ready to publish with no or trivial edits.</td></tr>
+            <tr><td><span class="badge-minor">Minor Revision</span></td><td>Worth publishing after focused, limited edits; no need for a second review round.</td></tr>
+            <tr><td><span class="badge-major">Major Revision</span></td><td>Substantial work needed (analysis, framing, additional data, restructuring). Likely a second review round.</td></tr>
+            <tr><td><span class="badge-reject">Reject</span></td><td>Fundamental flaws; revision will not bring the work to publishable standard, or the contribution is too limited.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pg-sub">9.1 &nbsp; What your editorial note should contain</div>
+      <ul>
+        <li>A two- to four-sentence <strong>summary of the manuscript's contribution</strong>.</li>
+        <li>A short <strong>synthesis of the reviews</strong> — areas of agreement and divergence.</li>
+        <li>A <strong>list of the most important issues</strong> the author should address, in order of importance.</li>
+        <li>Your <strong>reasoned recommendation</strong> and any cautions for the Editor-in-Chief.</li>
+      </ul>
+
+      <div class="pg-info no-italic">Avoid simply restating the reviewer reports. The Editor-in-Chief reads them in full; the value of your note lies in the editorial judgement that bridges them.</div>
+
+      <div class="pg-sub">9.2 &nbsp; The Editor-in-Chief's confirmation</div>
+      <p>The Editor-in-Chief may confirm your recommendation, request additional review, or amend it. The formal decision letter to the author is sent from the Editor-in-Chief account; you will be copied so that your records remain in sync.</p>
+    </div>
+  </div>
+
+
+  <!-- ══ 10. REVISION CYCLE ═════════════════════════════════════ -->
+  <div class="pg-sec" id="pg-s10-en">
+    <div class="pg-sec-hd"><span class="pg-sec-num">10</span> Revision Cycle</div>
+    <div class="pg-sec-body">
+      <p>For Minor or Major Revision decisions, authors have <strong>15 days</strong> (extendable on request) to submit a revised manuscript along with a <strong>point-by-point response letter</strong>.</p>
+
+      <div class="pg-sub">10.1 &nbsp; Reviewing the revised submission</div>
+      <ul>
+        <li>Open the revised manuscript and the response letter side by side.</li>
+        <li>Map each reviewer comment to the author's response and to the relevant change in the manuscript.</li>
+        <li>Flag responses that are dismissive, partial, or untracked in the revised file.</li>
+      </ul>
+
+      <div class="pg-sub">10.2 &nbsp; When to send for a second review round</div>
+      <ul>
+        <li>The original decision was <strong>Major Revision</strong> with substantive methodological or analytical concerns.</li>
+        <li>A reviewer explicitly asked to see the revised version.</li>
+        <li>The author's responses leave significant uncertainty about whether issues were resolved.</li>
+      </ul>
+
+      <p>For Minor Revision, a second review round is normally not required. Read the revised manuscript yourself and forward your updated recommendation to the Editor-in-Chief.</p>
+
+      <div class="pg-note"><strong>Acceptance is not yours to issue.</strong> Even when the revised manuscript is excellent, the formal acceptance is recorded by the Editor-in-Chief. Your job is to recommend acceptance with confidence.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ 11. COMMUNICATION PROTOCOLS ═══════════════════════════ -->
+  <div class="pg-sec" id="pg-s11-en">
+    <div class="pg-sec-hd"><span class="pg-sec-num">11</span> Communication Protocols</div>
+    <div class="pg-sec-body">
+
+      <div class="pg-sub">11.1 &nbsp; Channels</div>
+      <div class="pg-tbl-wrap">
+        <table>
+          <thead><tr><th>Channel</th><th>Use for</th></tr></thead>
+          <tbody>
+            <tr><td>OJS messaging</td><td>All substantive correspondence with authors and reviewers about a specific manuscript. Creates an auditable record.</td></tr>
+            <tr><td>Email to Editor-in-Chief</td><td>Strategic discussions, escalations, conflict-of-interest matters, appeals.</td></tr>
+            <tr><td>Email to Managing Editor</td><td>Operational issues — OJS access, technical problems, missing files, scheduling.</td></tr>
+            <tr><td>Phone / video</td><td>Editorial planning meetings; never for review-specific decisions that should be on record.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pg-sub">11.2 &nbsp; Tone</div>
+      <ul>
+        <li>Respectful and academic; avoid casual or evaluative language about authors and reviewers.</li>
+        <li>Concrete and specific; refer to numbered reviewer points, page numbers, or section headings.</li>
+        <li>Concise — most editorial messages are well under 200 words.</li>
+        <li>In English by default; Turkish is acceptable for internal coordination with the editorial office.</li>
+      </ul>
+
+      <div class="pg-sub">11.3 &nbsp; What never to share</div>
+      <ul>
+        <li>Reviewer identities (to authors).</li>
+        <li>Author identities (to reviewers, beyond what the anonymised file already implies).</li>
+        <li>Internal editorial deliberations (to either side).</li>
+        <li>Manuscript content with anyone outside the editorial circle.</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ══ 12. CONFLICT OF INTEREST ══════════════════════════════ -->
+  <div class="pg-sec" id="pg-s12-en">
+    <div class="pg-sec-hd"><span class="pg-sec-num">12</span> Conflict of Interest</div>
+    <div class="pg-sec-body">
+      <p>Guest Editors are subject to the same conflict-of-interest standards as regular editors, with one strict additional rule: <strong>you cannot handle a manuscript you have authored, co-authored, or substantially advised on, even if it is submitted to your own special issue.</strong></p>
+
+      <div class="pg-sub">12.1 &nbsp; When to recuse</div>
+      <ul>
+        <li>You are an author or co-author of the submission.</li>
+        <li>You supervised or were supervised by an author within the past three years.</li>
+        <li>You have an active research collaboration or grant with an author.</li>
+        <li>The author is from your institution or department.</li>
+        <li>A personal relationship — family, close friendship, ongoing dispute — could affect judgement.</li>
+        <li>You hold a financial interest in the outcome.</li>
+      </ul>
+
+      <div class="pg-sub">12.2 &nbsp; What recusal looks like</div>
+      <p>Notify the Editor-in-Chief in writing. The manuscript is reassigned to an independent editor — typically the Editor-in-Chief or a designated associate editor — and you lose visibility of it in OJS for the duration of its handling. You may continue to handle other manuscripts in the issue.</p>
+
+      <div class="pg-info">PedPer's conflict-of-interest framework follows COPE guidance. See the <a href="https://pedagogicalperspective.com/index.php/pub/coistatement" target="_blank">PedPer COI Statement</a> for the full text.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ 13. TOOLS, TEMPLATES & FORMS ═════════════════════════ -->
+  <div class="pg-sec" id="pg-s13-en">
+    <div class="pg-sec-hd"><span class="pg-sec-num">13</span> Tools, Templates &amp; Forms</div>
+    <div class="pg-sec-body">
+      <p>Standard PedPer materials referenced throughout the workflow:</p>
+      <div class="pg-tbl-wrap">
+        <table>
+          <thead><tr><th>Resource</th><th>Where</th></tr></thead>
+          <tbody>
+            <tr><td>PedPer Manuscript Template</td><td><a href="https://pedagogicalperspective.com/index.php/pub/templates" target="_blank">Templates page</a></td></tr>
+            <tr><td>Author Guidelines</td><td><a href="https://pedagogicalperspective.com/index.php/pub/authorguidelines" target="_blank">Author Guidelines</a></td></tr>
+            <tr><td>Peer Review Policy</td><td><a href="https://pedagogicalperspective.com/index.php/pub/peerreviewpolicy" target="_blank">Peer Review Policy</a></td></tr>
+            <tr><td>Reviewer Guidelines</td><td><a href="https://pedagogicalperspective.com/index.php/pub/reviewerguidelines" target="_blank">Reviewer Guidelines</a></td></tr>
+            <tr><td>Publication Ethics</td><td><a href="https://pedagogicalperspective.com/index.php/pub/publicationethics" target="_blank">Publication Ethics</a></td></tr>
+            <tr><td>Thematic Issue Policy</td><td><a href="https://pedagogicalperspective.com/index.php/pub/thematicissuepolicy" target="_blank">Thematic Issue Policy</a></td></tr>
+            <tr><td>COI Statement</td><td><a href="https://pedagogicalperspective.com/index.php/pub/coistatement" target="_blank">COI Statement</a></td></tr>
+            <tr><td>Editorial Evaluation Report (template)</td><td>Provided separately by the Managing Editor.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pg-info no-italic">When in doubt about which form or template to use at a given stage, ask the Managing Editor — every Guest Editor has a single point of contact for operational questions.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ 14. OJS QUICK REFERENCE CARD ═══════════════════════════ -->
+  <div class="pg-sec" id="pg-s14-en">
+    <div class="pg-sec-hd"><span class="pg-sec-num">14</span> OJS Quick Reference Card</div>
+    <div class="pg-sec-body">
+      <p>Where to perform each common action in the OJS interface:</p>
+      <div class="pg-ref-grid">
+        <div class="pg-ref-card"><div class="rk">View assigned manuscripts</div><div class="rv">Dashboard → My Assigned</div></div>
+        <div class="pg-ref-card"><div class="rk">Read submission files</div><div class="rv">Submission tab → Files panel</div></div>
+        <div class="pg-ref-card"><div class="rk">Read cover letter</div><div class="rv">Submission → Comments to the Editor</div></div>
+        <div class="pg-ref-card"><div class="rk">Add a reviewer</div><div class="rv">Review tab → Add Reviewer</div></div>
+        <div class="pg-ref-card"><div class="rk">Send a reminder</div><div class="rv">Review tab → Send Reminder (envelope icon)</div></div>
+        <div class="pg-ref-card"><div class="rk">Read review reports</div><div class="rv">Review tab → Reviewer card → Read Review</div></div>
+        <div class="pg-ref-card"><div class="rk">Make a recommendation</div><div class="rv">Review tab → Make Recommendation</div></div>
+        <div class="pg-ref-card"><div class="rk">Message the author</div><div class="rv">Submission → Discussions → Add Discussion</div></div>
+        <div class="pg-ref-card"><div class="rk">Message a reviewer</div><div class="rv">Reviewer card → Email Reviewer</div></div>
+        <div class="pg-ref-card"><div class="rk">View revised submission</div><div class="rv">Review tab → Revisions section</div></div>
+        <div class="pg-ref-card"><div class="rk">Editor notes (private)</div><div class="rv">Submission → Editor Discussion</div></div>
+        <div class="pg-ref-card"><div class="rk">Activity log</div><div class="rv">Submission → Activity tab</div></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══ 15. CONTACT & SUPPORT ═════════════════════════════════ -->
+  <div class="pg-sec" id="pg-s15-en">
+    <div class="pg-sec-hd"><span class="pg-sec-num">15</span> Contact &amp; Support</div>
+    <div class="pg-sec-body">
+      <div class="pg-tbl-wrap">
+        <table>
+          <thead><tr><th>For</th><th>Contact</th></tr></thead>
+          <tbody>
+            <tr><td>Strategic editorial questions, decisions, conflicts of interest</td><td>Editor-in-Chief — <a href="mailto:editor@pedagogicalperspective.com">editor@pedagogicalperspective.com</a></td></tr>
+            <tr><td>OJS access, technical issues, scheduling, templates</td><td>Managing Editor — <a href="mailto:info@pedagogicalperspective.com">info@pedagogicalperspective.com</a></td></tr>
+            <tr><td>General journal information</td><td><a href="https://pedagogicalperspective.com" target="_blank">pedagogicalperspective.com</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pg-info no-italic">Response time targets: Managing Editor within one working day; Editor-in-Chief within three working days for routine matters, sooner for time-critical decisions.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ FOOTER BAND ═══════════════════════════════════════════ -->
+  <div class="pg-foot">
+    <div class="pf-t">Pedagogical Perspective</div>
+    <div class="pf-s">Special Issue · Vol. 5, No. 3 · December 2026</div>
+    <div class="pf-l">eISSN 2822-4841 &nbsp;·&nbsp; <a href="https://pedagogicalperspective.com">www.pedagogicalperspective.com</a></div>
+  </div>
+
+</div>
+
+<div class="pg-wrap" data-lang="pt">
+
+  <!-- HERO -->
+  <div class="pg-hero">
+    <div class="pg-eyebrow">Pedagogical Perspective &nbsp;·&nbsp; Número Especial</div>
+    <h1>Guia para Editores Convidados</h1>
+    <div class="pg-sub" style="border:none;margin:0;padding:0;color:#c9c0f0;font-size:13px;font-weight:400;letter-spacing:1px;">
+      Processos editoriais no OJS &nbsp;·&nbsp; Funções e responsabilidades &nbsp;·&nbsp; Passo a passo
+    </div>
+  </div>
+
+  <!-- INFO STRIP -->
+  <div class="pg-strip">
+    <div class="sc"><div class="sl">Número</div><div class="sv">Vol. 5, N.º 3</div></div>
+    <div class="sc"><div class="sl">Publicação</div><div class="sv">Dezembro 2026</div></div>
+    <div class="sc"><div class="sl">Avaliação</div><div class="sv">Duplo-Cego</div></div>
+    <div class="sc"><div class="sl">Decisão Final</div><div class="sv">Editor-Chefe</div></div>
+  </div>
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="pg-toc">
+    <div class="pg-toc-title">Índice</div>
+    <ol>
+      <li><a href="#pg-s1-pt">Boas-vindas e função</a></li>
+      <li><a href="#pg-s2-pt">Autoridade e limites</a></li>
+      <li><a href="#pg-s3-pt">Acesso e configuração no OJS</a></li>
+      <li><a href="#pg-s4-pt">Cronograma do número especial</a></li>
+      <li><a href="#pg-s5-pt">Fluxo de trabalho integral</a></li>
+      <li><a href="#pg-s6-pt">Triagem editorial inicial</a></li>
+      <li><a href="#pg-s7-pt">Seleção e convite de revisores</a></li>
+      <li><a href="#pg-s8-pt">Gestão da revisão por pares</a></li>
+      <li><a href="#pg-s9-pt">Recomendação ao Editor-Chefe</a></li>
+      <li><a href="#pg-s10-pt">Ciclo de revisão</a></li>
+      <li><a href="#pg-s11-pt">Protocolos de comunicação</a></li>
+      <li><a href="#pg-s12-pt">Conflito de interesses</a></li>
+      <li><a href="#pg-s13-pt">Ferramentas, modelos e formulários</a></li>
+      <li><a href="#pg-s14-pt">Cartão de referência rápida do OJS</a></li>
+      <li><a href="#pg-s15-pt">Contacto e apoio</a></li>
+    </ol>
+  </div>
+
+
+  <!-- ══ 1. BOAS-VINDAS ═══════════════════════════════════════ -->
+  <div class="pg-sec" id="pg-s1-pt">
+    <div class="pg-sec-hd"><span class="pg-sec-num">1</span> Boas-vindas e função</div>
+    <div class="pg-sec-body">
+      <p>Bem-vindo(a) à <strong>Pedagogical Perspective (PedPer)</strong>. Como Editor(a) Convidado(a) do próximo número temático (<strong>Vol. 5, N.º 3 — dezembro de 2026</strong>), desempenha um papel central na construção de uma contribuição focada e de elevada qualidade para o campo da educação. Este guia descreve a forma como o trabalho editorial está organizado na nossa plataforma Open Journal Systems (OJS) e o que se espera de si em cada etapa.</p>
+
+      <p>Na PedPer, um(a) Editor(a) Convidado(a) é responsável pela <strong>direção académica</strong> do número especial e pela <strong>gestão operacional</strong> das submissões a ele atribuídas. Coordena os autores, identifica e convida revisores adequados, monitoriza o processo de revisão por pares e prepara uma recomendação para cada manuscrito. A <strong>decisão final de aceitação cabe ao(à) Editor(a)-Chefe</strong>, garantindo coerência com os padrões editoriais da revista.</p>
+
+      <div class="pg-info">Todas as submissões a números temáticos seguem os mesmos padrões de <strong>revisão por pares em duplo-cego</strong> que as submissões regulares. Não existe redução nem flexibilização do rigor para os números especiais.</div>
+
+      <div class="pg-sub">Porquê este guia</div>
+      <p>O guia procura oferecer aos Editores Convidados uma referência única e previsível: como está estruturado o fluxo de trabalho do OJS, onde ocorre cada ação editorial, como são encaminhadas as decisões e como comunicar com autores, revisores e secretariado editorial. Sirva-se dele tanto na fase de integração como ao longo de todo o ciclo do número.</p>
+    </div>
+  </div>
+
+
+  <!-- ══ 2. AUTORIDADE ═══════════════════════════════════════ -->
+  <div class="pg-sec" id="pg-s2-pt">
+    <div class="pg-sec-hd"><span class="pg-sec-num">2</span> Autoridade e limites</div>
+    <div class="pg-sec-body">
+      <p>A autoridade editorial num número temático é partilhada entre Editores Convidados e Editor(a)-Chefe. A divisão abaixo esclarece o que pertence ao seu âmbito e o que está reservado ao(à) Editor(a)-Chefe.</p>
+
+      <div class="pg-role-grid">
+        <div class="pg-role-col pg-role-can">
+          <h4>Editor(a) Convidado(a) — Pode</h4>
+          <ul>
+            <li>Definir o âmbito temático e o conteúdo da chamada de trabalhos</li>
+            <li>Realizar triagem inicial (revisão editorial) quanto a âmbito, originalidade e completude</li>
+            <li>Recomendar a recusa editorial de manuscritos manifestamente fora de âmbito</li>
+            <li>Identificar e convidar revisores qualificados e independentes via OJS</li>
+            <li>Enviar lembretes e fazer o seguimento dos compromissos dos revisores</li>
+            <li>Ler e sintetizar os pareceres dos revisores</li>
+            <li>Apresentar uma recomendação fundamentada (Aceitar / Menor / Maior / Rejeitar)</li>
+            <li>Avaliar manuscritos revistos e a resposta aos comentários dos revisores</li>
+            <li>Coordenar a ordem dos artigos e o editorial introdutório</li>
+          </ul>
+        </div>
+        <div class="pg-role-col pg-role-cant">
+          <h4>Editor(a) Convidado(a) — Não pode</h4>
+          <ul>
+            <li>Tomar a decisão final de aceitação, rejeição ou pedido de revisão</li>
+            <li>Substituir ou ignorar o controlo de similaridade do iThenticate</li>
+            <li>Tratar manuscritos em que exista conflito pessoal, institucional ou académico</li>
+            <li>Submeter como autor(a) ou coautor(a) artigos ao seu próprio número sem mecanismo de impedimento</li>
+            <li>Partilhar manuscritos, identidades de revisores ou pareceres fora do OJS</li>
+            <li>Alterar políticas editoriais, padrões ou critérios de avaliação</li>
+            <li>Atribuir DOI, agendar produção ou publicar o número de forma autónoma</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pg-note"><strong>Decisão final.</strong> A carta de decisão vinculativa de cada manuscrito é emitida pelo(a) <strong>Editor(a)-Chefe</strong>. A sua função é apresentar uma recomendação bem fundamentada; o(a) Editor(a)-Chefe analisa-a em conjunto com os pareceres e confirma ou ajusta o resultado.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ 3. OJS ═══════════════════════════════════════════════ -->
+  <div class="pg-sec" id="pg-s3-pt">
+    <div class="pg-sec-hd"><span class="pg-sec-num">3</span> Acesso e configuração no OJS</div>
+    <div class="pg-sec-body">
+
+      <div class="pg-sub">3.1 &nbsp; Criação de conta</div>
+      <p>Se ainda não tiver conta na PedPer, registe-se em <a href="https://pedagogicalperspective.com/index.php/pub/user/register" target="_blank">pedagogicalperspective.com/user/register</a>. Use o seu e-mail institucional e indique o seu ORCID. Avise o(a) Editor(a) Executivo(a) assim que a conta estiver criada; só depois poderá ser elevada a função.</p>
+
+      <div class="pg-sub">3.2 &nbsp; Atribuição de função</div>
+      <p>O(a) Editor(a)-Chefe atribui-lhe no OJS o papel de <strong>Section Editor (Editor de Secção)</strong>, restrito à secção do número especial. Esta função concede as permissões necessárias à gestão dos manuscritos atribuídos. É válida durante o ciclo do número e removida no fim.</p>
+
+      <div class="pg-tbl-wrap">
+        <table>
+          <thead><tr><th>Função no OJS</th><th>O que permite fazer</th></tr></thead>
+          <tbody>
+            <tr><td>Section Editor (Editor Convidado)</td><td>Visualizar submissões atribuídas; convidar revisores; ler pareceres; registar uma recomendação; comunicar com autores via mensagens do OJS.</td></tr>
+            <tr><td>Reviewer (Revisor)</td><td>Não é a função padrão para a gestão. Pode também ter este papel separadamente noutras revistas.</td></tr>
+            <tr><td>Editor / Editor-Chefe</td><td>Reservado à direção da revista; finaliza decisões e desencadeia a produção.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pg-sub">3.3 &nbsp; Lista de verificação no primeiro acesso</div>
+      <ul>
+        <li>Confirme que o seu <strong>perfil</strong> está completo: nome, afiliação, ORCID, áreas de revisão, idiomas.</li>
+        <li>Adicione um <strong>bloco de assinatura</strong> ao perfil OJS para os e-mails enviados.</li>
+        <li>Verifique as <strong>preferências de notificação</strong> para receber respostas de revisores e versões revistas atempadamente.</li>
+        <li>Adicione aos favoritos o <a href="https://pedagogicalperspective.com/index.php/pub/login" target="_blank">URL de início de sessão</a> e o painel editorial.</li>
+      </ul>
+
+      <div class="pg-info no-italic">Se algo na interface do OJS lhe parecer pouco claro, não improvise — contacte o(a) Editor(a) Executivo(a) em <a href="mailto:info@pedagogicalperspective.com">info@pedagogicalperspective.com</a>. Muitas ações no OJS desencadeiam e-mails automáticos para autores e revisores.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ 4. CRONOGRAMA ═══════════════════════════════════ -->
+  <div class="pg-sec" id="pg-s4-pt">
+    <div class="pg-sec-hd"><span class="pg-sec-num">4</span> Cronograma do número especial</div>
+    <div class="pg-sec-body">
+      <p>O número Vol. 5, N.º 3 (dezembro de 2026) segue os marcos abaixo. As datas podem ser ajustadas por acordo com o(a) Editor(a)-Chefe; eventuais desvios devem ser comunicados assim que se afigurem prováveis.</p>
+
+      <div class="pg-timeline">
+        <div class="pg-tl-row">
+          <div class="pg-tl-label">Lançamento <span class="pg-tl-tag">M-9</span></div>
+          <div class="pg-tl-body">Publicação da chamada de trabalhos; âmbito temático e janela de submissão divulgados no sítio da revista e nas redes académicas.</div>
+        </div>
+        <div class="pg-tl-row">
+          <div class="pg-tl-label">Janela de submissão <span class="pg-tl-tag">≈ 12 sem.</span></div>
+          <div class="pg-tl-body">Os autores submetem via OJS, selecionando a secção do número especial. As submissões ficam visíveis aos Editores Convidados à medida que entram.</div>
+        </div>
+        <div class="pg-tl-row">
+          <div class="pg-tl-label">Triagem inicial <span class="pg-tl-tag">≤ 3 dias</span></div>
+          <div class="pg-tl-body">Verificação de âmbito, completude e declarações éticas. Submissões manifestamente inadequadas são devolvidas com prontidão.</div>
+        </div>
+        <div class="pg-tl-row">
+          <div class="pg-tl-label">Controlo de similaridade</div>
+          <div class="pg-tl-body">Relatório iThenticate gerado pelo secretariado editorial antes de o manuscrito seguir para revisão.</div>
+        </div>
+        <div class="pg-tl-row">
+          <div class="pg-tl-label">Revisão por pares <span class="pg-tl-tag">≤ 4 sem.</span></div>
+          <div class="pg-tl-body">Dois revisores independentes em duplo-cego. Seleção e lembretes geridos pelo(a) Editor(a) Convidado(a).</div>
+        </div>
+        <div class="pg-tl-row">
+          <div class="pg-tl-label">Recomendação do EC</div>
+          <div class="pg-tl-body">O(a) Editor(a) Convidado(a) regista uma recomendação fundamentada e encaminha-a ao(à) Editor(a)-Chefe.</div>
+        </div>
+        <div class="pg-tl-row">
+          <div class="pg-tl-label">Decisão do Editor-Chefe</div>
+          <div class="pg-tl-body">O(a) Editor(a)-Chefe analisa pareceres e recomendação; emite a decisão formal via OJS.</div>
+        </div>
+        <div class="pg-tl-row">
+          <div class="pg-tl-label">Revisão pelo autor <span class="pg-tl-tag">15 dias</span></div>
+          <div class="pg-tl-body">Manuscrito revisto e carta de resposta ponto a ponto. Prorrogável a pedido. Revisões maiores podem implicar uma segunda ronda.</div>
+        </div>
+        <div class="pg-tl-row">
+          <div class="pg-tl-label">Revisão de texto e diagramação</div>
+          <div class="pg-tl-body">Realizadas pelo secretariado editorial após o registo da aceitação final pelo(a) Editor(a)-Chefe.</div>
+        </div>
+        <div class="pg-tl-row">
+          <div class="pg-tl-label">Publicação do número <span class="pg-tl-tag">Dez 2026</span></div>
+          <div class="pg-tl-body">Montagem do número, registo de DOI, publicação no sítio da revista e divulgação.</div>
+        </div>
+      </div>
+
+      <div class="pg-info">"M-9" significa "nove meses antes da publicação". As datas exatas de cada marco serão confirmadas pelo(a) Editor(a)-Chefe e divulgadas como cronograma de trabalho próprio.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ 5. FLUXO DE TRABALHO ══════════════════════════════ -->
+  <div class="pg-sec" id="pg-s5-pt">
+    <div class="pg-sec-hd"><span class="pg-sec-num">5</span> Fluxo de trabalho integral</div>
+    <div class="pg-sec-body">
+      <p>O OJS organiza cada manuscrito em quatro etapas sequenciais. Os Editores Convidados atuam sobretudo na <strong>Etapa 1 (Submissão)</strong> e na <strong>Etapa 2 (Revisão)</strong>; o secretariado editorial trata da <strong>Etapa 3 (Revisão de texto)</strong> e da <strong>Etapa 4 (Produção)</strong> após a aceitação final.</p>
+
+      <!-- Workflow Diagram -->
+      <figure class="pg-figure">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 760" width="100%" font-family="'Segoe UI', Arial, sans-serif" style="display:block;max-width:580px;margin:0 auto;">
+          <defs>
+            <marker id="ge-arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#3b2a7a"/></marker>
+            <marker id="ge-arr-gold" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#c97000"/></marker>
+            <filter id="ge-sh"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#3b2a7a" flood-opacity="0.12"/></filter>
+          </defs>
+          <rect width="580" height="760" fill="#fafaf9"/>
+          <rect x="0" y="0" width="5" height="760" fill="#3b2a7a"/>
+
+          <rect x="20" y="20" width="540" height="30" rx="4" fill="#3b2a7a"/>
+          <text x="290" y="40" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">ETAPA 1 · SUBMISSÃO</text>
+
+          <rect x="180" y="62" width="220" height="42" rx="6" fill="#fff" stroke="#3b2a7a" stroke-width="1.6" filter="url(#ge-sh)"/>
+          <text x="290" y="80" text-anchor="middle" fill="#3b2a7a" font-size="12" font-weight="700">Nova submissão</text>
+          <text x="290" y="96" text-anchor="middle" fill="#666" font-size="10.5">autor carrega via OJS</text>
+          <line x1="290" y1="104" x2="290" y2="124" stroke="#3b2a7a" stroke-width="1.8" marker-end="url(#ge-arr)"/>
+
+          <rect x="160" y="126" width="260" height="46" rx="6" fill="#ede9f8" stroke="#5c4db1" stroke-width="1.6" filter="url(#ge-sh)"/>
+          <text x="290" y="145" text-anchor="middle" fill="#3b2a7a" font-size="12" font-weight="700">Triagem editorial inicial</text>
+          <text x="290" y="161" text-anchor="middle" fill="#666" font-size="10.5">Editor Convidado · âmbito e completude</text>
+          <line x1="290" y1="172" x2="290" y2="192" stroke="#3b2a7a" stroke-width="1.8" marker-end="url(#ge-arr)"/>
+
+          <rect x="180" y="194" width="220" height="42" rx="6" fill="#fff" stroke="#3b2a7a" stroke-width="1.6"/>
+          <text x="290" y="212" text-anchor="middle" fill="#3b2a7a" font-size="12" font-weight="700">Verificação iThenticate</text>
+          <text x="290" y="228" text-anchor="middle" fill="#666" font-size="10.5">secretariado editorial</text>
+          <line x1="290" y1="236" x2="290" y2="256" stroke="#3b2a7a" stroke-width="1.8" marker-end="url(#ge-arr)"/>
+
+          <rect x="20" y="258" width="540" height="30" rx="4" fill="#3b2a7a"/>
+          <text x="290" y="278" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">ETAPA 2 · REVISÃO</text>
+
+          <rect x="160" y="300" width="260" height="46" rx="6" fill="#ede9f8" stroke="#5c4db1" stroke-width="1.6" filter="url(#ge-sh)"/>
+          <text x="290" y="319" text-anchor="middle" fill="#3b2a7a" font-size="12" font-weight="700">Seleção e convite de revisores</text>
+          <text x="290" y="335" text-anchor="middle" fill="#666" font-size="10.5">Editor Convidado · ≥ 2 revisores</text>
+          <line x1="290" y1="346" x2="290" y2="366" stroke="#3b2a7a" stroke-width="1.8" marker-end="url(#ge-arr)"/>
+
+          <rect x="180" y="368" width="220" height="42" rx="6" fill="#fff" stroke="#3b2a7a" stroke-width="1.6"/>
+          <text x="290" y="386" text-anchor="middle" fill="#3b2a7a" font-size="12" font-weight="700">Revisão duplo-cego</text>
+          <text x="290" y="402" text-anchor="middle" fill="#666" font-size="10.5">meta de ≤ 4 semanas</text>
+          <line x1="290" y1="410" x2="290" y2="430" stroke="#3b2a7a" stroke-width="1.8" marker-end="url(#ge-arr)"/>
+
+          <rect x="160" y="432" width="260" height="46" rx="6" fill="#ede9f8" stroke="#5c4db1" stroke-width="1.6" filter="url(#ge-sh)"/>
+          <text x="290" y="451" text-anchor="middle" fill="#3b2a7a" font-size="12" font-weight="700">Recomendação</text>
+          <text x="290" y="467" text-anchor="middle" fill="#666" font-size="10.5">Editor Convidado → Editor-Chefe</text>
+          <line x1="290" y1="478" x2="290" y2="498" stroke="#c97000" stroke-width="1.8" marker-end="url(#ge-arr-gold)"/>
+
+          <rect x="180" y="500" width="220" height="46" rx="6" fill="#fff8e6" stroke="#c97000" stroke-width="1.8" filter="url(#ge-sh)"/>
+          <text x="290" y="519" text-anchor="middle" fill="#7a4400" font-size="12" font-weight="700">Decisão do Editor-Chefe</text>
+          <text x="290" y="535" text-anchor="middle" fill="#7a4400" font-size="10.5">Aceitar · Menor · Maior · Rejeitar</text>
+          <line x1="290" y1="546" x2="290" y2="566" stroke="#3b2a7a" stroke-width="1.8" marker-end="url(#ge-arr)"/>
+
+          <rect x="180" y="568" width="220" height="42" rx="6" fill="#fff" stroke="#3b2a7a" stroke-width="1.6"/>
+          <text x="290" y="586" text-anchor="middle" fill="#3b2a7a" font-size="12" font-weight="700">Revisão pelo autor · 15 d</text>
+          <text x="290" y="602" text-anchor="middle" fill="#666" font-size="10.5">resposta ponto a ponto</text>
+          <line x1="290" y1="610" x2="290" y2="630" stroke="#3b2a7a" stroke-width="1.8" marker-end="url(#ge-arr)"/>
+
+          <rect x="20" y="632" width="540" height="30" rx="4" fill="#3b2a7a"/>
+          <text x="290" y="652" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">ETAPA 3 · REVISÃO DE TEXTO &nbsp;|&nbsp; ETAPA 4 · PRODUÇÃO</text>
+
+          <rect x="180" y="676" width="220" height="42" rx="6" fill="#fff" stroke="#3b2a7a" stroke-width="1.6"/>
+          <text x="290" y="694" text-anchor="middle" fill="#3b2a7a" font-size="12" font-weight="700">Secretariado editorial</text>
+          <text x="290" y="710" text-anchor="middle" fill="#666" font-size="10.5">revisão · diagramação · publicação</text>
+
+          <rect x="20" y="734" width="14" height="14" fill="#ede9f8" stroke="#5c4db1"/>
+          <text x="42" y="745" fill="#666" font-size="11">Ação do Editor Convidado</text>
+          <rect x="210" y="734" width="14" height="14" fill="#fff8e6" stroke="#c97000"/>
+          <text x="232" y="745" fill="#666" font-size="11">Ação do Editor-Chefe</text>
+          <rect x="380" y="734" width="14" height="14" fill="#fff" stroke="#3b2a7a"/>
+          <text x="402" y="745" fill="#666" font-size="11">Secretariado / sistema</text>
+        </svg>
+        <figcaption><strong>Figura 1.</strong> Fluxo do(a) Editor(a) Convidado(a) através das quatro etapas do OJS: lavanda = ação do EC, âmbar = ação do(a) Editor(a)-Chefe, branco = secretariado editorial ou sistema.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+
+  <!-- ══ 6. TRIAGEM ═══════════════════════════════════════ -->
+  <div class="pg-sec" id="pg-s6-pt">
+    <div class="pg-sec-hd"><span class="pg-sec-num">6</span> Triagem editorial inicial</div>
+    <div class="pg-sec-body">
+      <p>Quando uma nova submissão entra na lista do número especial, a sua primeira tarefa é uma triagem estruturada — habitualmente concluída em <strong>três dias úteis</strong>. O objetivo é confirmar adequação e qualidade básica <em>antes</em> de mobilizar o tempo dos revisores.</p>
+
+      <div class="pg-stage">
+        <div class="pg-stage-hd">
+          <div class="pg-stage-num">1</div>
+          <div class="pg-stage-title">Abrir a submissão no OJS</div>
+          <div class="pg-stage-tag">~ 2 min</div>
+        </div>
+        <div class="pg-stage-body">
+          A partir do painel, selecione a submissão. Leia a carta de apresentação (em <em>Comments to the Editor</em>), o resumo, e percorra a introdução e a metodologia. Abra a folha de rosto apenas se for estritamente necessário — para preservar o duplo-cego, a sua leitura orientada para revisão deve apoiar-se no manuscrito anonimizado.
+        </div>
+      </div>
+
+      <div class="pg-stage">
+        <div class="pg-stage-hd">
+          <div class="pg-stage-num">2</div>
+          <div class="pg-stage-title">Aplicar a lista de triagem</div>
+          <div class="pg-stage-tag">~ 15 min</div>
+        </div>
+        <div class="pg-stage-body">
+          <ul>
+            <li><strong>Adequação ao âmbito</strong> — o manuscrito responde à chamada temática?</li>
+            <li><strong>Tipo de artigo</strong> — investigação, revisão, análise/estudo de caso ou artigo de visão, declarado corretamente?</li>
+            <li><strong>Resumo estruturado</strong> — 150–250 palavras com Objetivo / Método / Resultados / Conclusão?</li>
+            <li><strong>Declaração ética</strong> — aprovação por comissão de ética ou declaração escrita de conduta ética?</li>
+            <li><strong>Anonimização</strong> — manuscrito anonimizado, sem informação que identifique os autores?</li>
+            <li><strong>Folha de rosto</strong> — ficheiro separado com dados completos dos autores, ORCID, CRediT, conflitos e divulgação de IA?</li>
+            <li><strong>Referências</strong> — APA 7, em alfabeto latino, completas?</li>
+            <li><strong>Qualidade da língua</strong> — inglês académico legível?</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pg-stage">
+        <div class="pg-stage-hd">
+          <div class="pg-stage-num">3</div>
+          <div class="pg-stage-title">Decidir o resultado da triagem</div>
+          <div class="pg-stage-tag">~ 5 min</div>
+        </div>
+        <div class="pg-stage-body">
+          Três resultados possíveis:
+          <div class="pg-tbl-wrap">
+            <table>
+              <thead><tr><th>Resultado</th><th>Quando escolher</th><th>Próximo passo</th></tr></thead>
+              <tbody>
+                <tr><td><span class="badge-accept">Encaminhar para revisão</span></td><td>O manuscrito está dentro do âmbito, está completo e cumpre os requisitos mínimos.</td><td>Avise o secretariado editorial para correr o iThenticate e inicie a seleção de revisores.</td></tr>
+                <tr><td><span class="badge-minor">Devolver para correção</span></td><td>Pequenas falhas — folha de rosto em falta, declaração ética em falta, lacunas formais — corrigíveis pelo autor em poucos dias.</td><td>Use a mensagem do OJS para pedir a correção específica; não inicie a procura de revisores.</td></tr>
+                <tr><td><span class="badge-reject">Recomendar recusa editorial</span></td><td>Manifestamente fora de âmbito, muito abaixo dos padrões, ou com problemas éticos. <strong>Você recomenda; o(a) Editor(a)-Chefe valida.</strong></td><td>Envie ao(à) Editor(a)-Chefe uma nota fundamentada e aguarde confirmação antes de qualquer comunicação ao autor.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="pg-note"><strong>Importante.</strong> Mesmo na triagem, o(a) Editor(a) Convidado(a) não conclui sozinho uma rejeição. Encaminhe a sua nota ao(à) Editor(a)-Chefe, que assina a carta de recusa editorial. Esta prática protege a revista e o(a) Editor(a) Convidado(a) em caso de recurso.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ 7. REVISORES ═══════════════════════════════════ -->
+  <div class="pg-sec" id="pg-s7-pt">
+    <div class="pg-sec-hd"><span class="pg-sec-num">7</span> Seleção e convite de revisores</div>
+    <div class="pg-sec-body">
+      <p>Cada manuscrito requer <strong>pelo menos dois revisores independentes</strong> em duplo-cego. A qualidade do número depende fortemente desta etapa — invista tempo na identificação de revisores genuinamente qualificados e sem conflitos.</p>
+
+      <div class="pg-sub">7.1 &nbsp; Critérios de seleção</div>
+      <ul>
+        <li>Especialização demonstrável no tópico específico do manuscrito, e não apenas no campo geral.</li>
+        <li>Atividade de publicação recente (em regra, trabalhos com revisão por pares nos últimos três anos).</li>
+        <li>Sem coautoria, supervisão ou colaboração próxima com os autores nos últimos três anos.</li>
+        <li>Sem afiliação à mesma instituição ou departamento de qualquer autor.</li>
+        <li>Sem ligação a financiadores, patrocinadores ou outras partes interessadas comerciais do manuscrito.</li>
+        <li>Sempre que possível, com diversidade internacional.</li>
+      </ul>
+
+      <div class="pg-sub">7.2 &nbsp; Onde encontrar revisores</div>
+      <p>O OJS oferece uma base de dados interna mantida e curada pelo secretariado editorial. Pode também identificar candidatos externos pela lista de referências do manuscrito, em números recentes da área, em buscas por ORCID ou através da sua rede académica. Candidatos fora da base podem ser adicionados — o secretariado apoia o processo.</p>
+
+      <div class="pg-sub">7.3 &nbsp; Como convidar no OJS</div>
+      <ol>
+        <li>Na aba <strong>Review</strong> do manuscrito, clique em <em>Add Reviewer</em>.</li>
+        <li>Pesquise na base de dados ou introduza o nome e e-mail do revisor manualmente.</li>
+        <li>Defina um <strong>prazo de resposta</strong> (5 dias úteis por defeito) e um <strong>prazo de revisão</strong> (4 semanas a contar da aceitação do convite).</li>
+        <li>Use o modelo de convite padrão da revista; personalize a frase de abertura quando adequado.</li>
+        <li>Confirme — o OJS envia o convite automaticamente.</li>
+      </ol>
+
+      <div class="pg-info no-italic">Procure assegurar <strong>as duas aceitações em 10 dias úteis</strong> a partir do início da procura. Se não receber resposta em 5 dias úteis, envie um lembrete cordial pelo OJS ou avance para um revisor alternativo.</div>
+
+      <div class="pg-sub">7.4 &nbsp; Verificação de conflitos antes do convite</div>
+      <ul>
+        <li>Cruze o nome do revisor com a lista de autores (instituição comum, coautorias frequentes, agradecimentos recentes?).</li>
+        <li>Verifique se o(a) autor(a) submeteu um <em>pedido de exclusão de revisores</em> — está visível em <em>Comments to the Editor</em> e deve ser respeitado.</li>
+        <li>Registe sucintamente qualquer dúvida nas notas do editor.</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ══ 8. GESTÃO ═════════════════════════════════════ -->
+  <div class="pg-sec" id="pg-s8-pt">
+    <div class="pg-sec-hd"><span class="pg-sec-num">8</span> Gestão da revisão por pares</div>
+    <div class="pg-sec-body">
+      <p>Aceites os convites, o seu papel torna-se de <strong>monitorização e facilitação cordial</strong>. Os painéis do OJS mostram o estado de cada revisão em curso.</p>
+
+      <div class="pg-tbl-wrap">
+        <table>
+          <thead><tr><th>Tempo decorrido</th><th>Ação</th></tr></thead>
+          <tbody>
+            <tr><td>Dia 14 (a meio do prazo)</td><td>Mensagem de cortesia opcional se houver indícios de atraso; caso contrário, deixe o revisor trabalhar.</td></tr>
+            <tr><td>3 dias antes do prazo</td><td>O OJS envia lembrete automático. Confirme a receção.</td></tr>
+            <tr><td>Prazo ultrapassado</td><td>Envie um seguimento pessoal. Ofereça uma pequena prorrogação se necessário.</td></tr>
+            <tr><td>+ 7 dias de atraso, sem resposta</td><td>Inicie em paralelo a procura de um substituto; não cancele o convite original antes da aceitação do substituto.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pg-sub">8.1 &nbsp; Leitura dos pareceres</div>
+      <p>Quando ambos os pareceres chegarem, leia-os atentamente e avalie:</p>
+      <ul>
+        <li>Se cada parecer é <strong>substantivo</strong> — se aborda o conteúdo, os métodos e o contributo, e não apenas elogios ou rejeições genéricas.</li>
+        <li>Se os revisores <strong>convergem ou divergem</strong> em pontos centrais. Uma divergência marcada pode justificar um terceiro revisor (com aprovação do(a) Editor(a)-Chefe).</li>
+        <li>Se os comentários são <strong>respeitosos e construtivos</strong>. Se um parecer contiver linguagem pessoal, depreciativa ou pouco profissional, consulte o(a) Editor(a)-Chefe antes de o partilhar com o autor; pode editar ligeiramente o parecer quanto ao tom, nunca quanto à substância.</li>
+      </ul>
+
+      <div class="pg-note"><strong>Confidencialidade.</strong> A identidade dos revisores nunca é revelada aos autores. Manuscritos e pareceres não devem sair do OJS — sem reencaminhamentos por e-mail, sem pastas partilhadas na cloud.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ 9. RECOMENDAÇÃO ═════════════════════════════ -->
+  <div class="pg-sec" id="pg-s9-pt">
+    <div class="pg-sec-hd"><span class="pg-sec-num">9</span> Recomendação ao(à) Editor(a)-Chefe</div>
+    <div class="pg-sec-body">
+      <p>Concluídos os pareceres, regista a sua recomendação no OJS através da ação <em>Make Recommendation</em>. Escolhe uma das quatro opções e acompanha-a com uma nota editorial concisa.</p>
+
+      <div class="pg-tbl-wrap">
+        <table>
+          <thead><tr><th style="width:160px">Recomendação</th><th>Significado</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge-accept">Aceitar</span></td><td>Os revisores e você consideram o manuscrito pronto para publicação, sem ou com edições mínimas.</td></tr>
+            <tr><td><span class="badge-minor">Revisão menor</span></td><td>Vale a publicação após edições focadas e limitadas; não exige nova ronda de revisão.</td></tr>
+            <tr><td><span class="badge-major">Revisão maior</span></td><td>Trabalho substancial necessário (análise, enquadramento, dados adicionais, reestruturação). Provável segunda ronda de revisão.</td></tr>
+            <tr><td><span class="badge-reject">Rejeitar</span></td><td>Falhas fundamentais; a revisão não levará o trabalho a um padrão publicável, ou o contributo é demasiado limitado.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pg-sub">9.1 &nbsp; O que a sua nota editorial deve conter</div>
+      <ul>
+        <li>Um <strong>resumo do contributo</strong> do manuscrito em duas a quatro frases.</li>
+        <li>Uma <strong>síntese curta dos pareceres</strong> — pontos de convergência e divergência.</li>
+        <li>A <strong>lista das questões mais importantes</strong> a tratar pelo autor, por ordem de prioridade.</li>
+        <li>A sua <strong>recomendação fundamentada</strong> e quaisquer cautelas para o(a) Editor(a)-Chefe.</li>
+      </ul>
+
+      <div class="pg-info no-italic">Evite limitar-se a repetir os pareceres. O(a) Editor(a)-Chefe lê os pareceres na íntegra; o valor da sua nota está no juízo editorial que os relaciona.</div>
+
+      <div class="pg-sub">9.2 &nbsp; Confirmação pelo(a) Editor(a)-Chefe</div>
+      <p>O(a) Editor(a)-Chefe pode confirmar a sua recomendação, solicitar revisão adicional ou ajustá-la. A carta formal de decisão é enviada da conta do(a) Editor(a)-Chefe; será incluído(a) em cópia para que os seus registos fiquem alinhados.</p>
+    </div>
+  </div>
+
+
+  <!-- ══ 10. REVISÃO ═════════════════════════════════════ -->
+  <div class="pg-sec" id="pg-s10-pt">
+    <div class="pg-sec-hd"><span class="pg-sec-num">10</span> Ciclo de revisão</div>
+    <div class="pg-sec-body">
+      <p>Para decisões de revisão menor ou maior, os autores dispõem de <strong>15 dias</strong> (prorrogáveis a pedido) para submeter um manuscrito revisto e uma <strong>carta de resposta ponto a ponto</strong>.</p>
+
+      <div class="pg-sub">10.1 &nbsp; Avaliar a submissão revista</div>
+      <ul>
+        <li>Abra o manuscrito revisto e a carta de resposta lado a lado.</li>
+        <li>Mapeie cada comentário do revisor à resposta do autor e à respetiva alteração no manuscrito.</li>
+        <li>Sinalize respostas que sejam evasivas, parciais ou não rastreadas no ficheiro revisto.</li>
+      </ul>
+
+      <div class="pg-sub">10.2 &nbsp; Quando enviar para uma segunda ronda</div>
+      <ul>
+        <li>A decisão original foi <strong>Revisão maior</strong> com preocupações metodológicas ou analíticas substantivas.</li>
+        <li>Um revisor pediu expressamente para ver a versão revista.</li>
+        <li>As respostas do autor deixam dúvidas relevantes sobre se as questões foram efetivamente resolvidas.</li>
+      </ul>
+
+      <p>Para revisão menor, a segunda ronda normalmente não é necessária. Leia o manuscrito revisto e encaminhe a sua recomendação atualizada ao(à) Editor(a)-Chefe.</p>
+
+      <div class="pg-note"><strong>A aceitação não é sua para emitir.</strong> Mesmo que o manuscrito revisto esteja excelente, a aceitação formal é registada pelo(a) Editor(a)-Chefe. A sua tarefa é recomendar a aceitação com confiança.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ 11. COMUNICAÇÃO ═══════════════════════════════ -->
+  <div class="pg-sec" id="pg-s11-pt">
+    <div class="pg-sec-hd"><span class="pg-sec-num">11</span> Protocolos de comunicação</div>
+    <div class="pg-sec-body">
+
+      <div class="pg-sub">11.1 &nbsp; Canais</div>
+      <div class="pg-tbl-wrap">
+        <table>
+          <thead><tr><th>Canal</th><th>Para que serve</th></tr></thead>
+          <tbody>
+            <tr><td>Mensagens do OJS</td><td>Toda a correspondência substantiva com autores e revisores sobre um manuscrito específico. Garante registo auditável.</td></tr>
+            <tr><td>E-mail ao(à) Editor(a)-Chefe</td><td>Discussões estratégicas, escalonamentos, conflitos de interesse, recursos.</td></tr>
+            <tr><td>E-mail ao(à) Editor(a) Executivo(a)</td><td>Questões operacionais — acesso ao OJS, problemas técnicos, ficheiros em falta, agenda.</td></tr>
+            <tr><td>Telefone / videoconferência</td><td>Reuniões de planeamento editorial; nunca para decisões específicas de revisão que devam ficar registadas.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pg-sub">11.2 &nbsp; Tom</div>
+      <ul>
+        <li>Respeitoso e académico; evite linguagem informal ou avaliativa sobre autores e revisores.</li>
+        <li>Concreto e específico; remeta para pontos numerados dos pareceres, números de página ou títulos de secção.</li>
+        <li>Conciso — a maioria das mensagens editoriais fica bem abaixo das 200 palavras.</li>
+        <li>Em inglês por defeito; outras línguas são aceitáveis para coordenação interna com o secretariado editorial.</li>
+      </ul>
+
+      <div class="pg-sub">11.3 &nbsp; O que nunca partilhar</div>
+      <ul>
+        <li>Identidades dos revisores (com os autores).</li>
+        <li>Identidades dos autores (com os revisores, para além do que o ficheiro anonimizado já implica).</li>
+        <li>Deliberações editoriais internas (com qualquer das partes).</li>
+        <li>Conteúdo do manuscrito com qualquer pessoa fora do círculo editorial.</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ══ 12. CONFLITO ══════════════════════════════ -->
+  <div class="pg-sec" id="pg-s12-pt">
+    <div class="pg-sec-hd"><span class="pg-sec-num">12</span> Conflito de interesses</div>
+    <div class="pg-sec-body">
+      <p>Os Editores Convidados estão sujeitos aos mesmos padrões de conflito de interesses que os editores regulares, com uma regra adicional estrita: <strong>não pode tratar um manuscrito do qual seja autor(a), coautor(a) ou que tenha aconselhado de forma substantiva, mesmo que tenha sido submetido ao seu próprio número.</strong></p>
+
+      <div class="pg-sub">12.1 &nbsp; Quando se deve declarar impedido(a)</div>
+      <ul>
+        <li>Se é autor(a) ou coautor(a) da submissão.</li>
+        <li>Se supervisionou ou foi supervisionado(a) por um(a) autor(a) nos últimos três anos.</li>
+        <li>Se mantém colaboração de investigação ou financiamento ativo com um(a) autor(a).</li>
+        <li>Se o(a) autor(a) é da sua instituição ou departamento.</li>
+        <li>Se uma relação pessoal — familiar, amizade próxima ou litígio em curso — pode afetar o juízo.</li>
+        <li>Se tem interesse financeiro no resultado.</li>
+      </ul>
+
+      <div class="pg-sub">12.2 &nbsp; Como funciona o impedimento</div>
+      <p>Notifique por escrito o(a) Editor(a)-Chefe. O manuscrito é reatribuído a um editor independente — habitualmente o(a) Editor(a)-Chefe ou um(a) editor(a) associado(a) designado(a) — e perde visibilidade do mesmo no OJS enquanto durar o seu tratamento. Pode continuar a tratar os outros manuscritos do número.</p>
+
+      <div class="pg-info">O quadro de conflitos de interesses da PedPer segue as orientações da COPE. Para o texto integral, consulte a <a href="https://pedagogicalperspective.com/index.php/pub/coistatement" target="_blank">Declaração de CdI da PedPer</a>.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ 13. FERRAMENTAS ═══════════════════════════ -->
+  <div class="pg-sec" id="pg-s13-pt">
+    <div class="pg-sec-hd"><span class="pg-sec-num">13</span> Ferramentas, modelos e formulários</div>
+    <div class="pg-sec-body">
+      <p>Materiais padrão da PedPer referenciados ao longo do fluxo:</p>
+      <div class="pg-tbl-wrap">
+        <table>
+          <thead><tr><th>Recurso</th><th>Localização</th></tr></thead>
+          <tbody>
+            <tr><td>Modelo de manuscrito da PedPer</td><td><a href="https://pedagogicalperspective.com/index.php/pub/templates" target="_blank">Página de modelos</a></td></tr>
+            <tr><td>Diretrizes para autores</td><td><a href="https://pedagogicalperspective.com/index.php/pub/authorguidelines" target="_blank">Author Guidelines</a></td></tr>
+            <tr><td>Política de revisão por pares</td><td><a href="https://pedagogicalperspective.com/index.php/pub/peerreviewpolicy" target="_blank">Peer Review Policy</a></td></tr>
+            <tr><td>Diretrizes para revisores</td><td><a href="https://pedagogicalperspective.com/index.php/pub/reviewerguidelines" target="_blank">Reviewer Guidelines</a></td></tr>
+            <tr><td>Ética da publicação</td><td><a href="https://pedagogicalperspective.com/index.php/pub/publicationethics" target="_blank">Publication Ethics</a></td></tr>
+            <tr><td>Política de números temáticos</td><td><a href="https://pedagogicalperspective.com/index.php/pub/thematicissuepolicy" target="_blank">Thematic Issue Policy</a></td></tr>
+            <tr><td>Declaração de conflitos de interesses</td><td><a href="https://pedagogicalperspective.com/index.php/pub/coistatement" target="_blank">COI Statement</a></td></tr>
+            <tr><td>Relatório de avaliação editorial (modelo)</td><td>Fornecido em separado pelo(a) Editor(a) Executivo(a).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pg-info no-italic">Em caso de dúvida sobre que formulário ou modelo usar numa dada etapa, consulte o(a) Editor(a) Executivo(a) — cada Editor(a) Convidado(a) tem um único interlocutor para questões operacionais.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ 14. REFERÊNCIA RÁPIDA ═════════════════════ -->
+  <div class="pg-sec" id="pg-s14-pt">
+    <div class="pg-sec-hd"><span class="pg-sec-num">14</span> Cartão de referência rápida do OJS</div>
+    <div class="pg-sec-body">
+      <p>Onde executar cada ação comum na interface do OJS:</p>
+      <div class="pg-ref-grid">
+        <div class="pg-ref-card"><div class="rk">Manuscritos atribuídos</div><div class="rv">Dashboard → My Assigned</div></div>
+        <div class="pg-ref-card"><div class="rk">Ler ficheiros da submissão</div><div class="rv">Aba Submission → painel Files</div></div>
+        <div class="pg-ref-card"><div class="rk">Ler carta de apresentação</div><div class="rv">Submission → Comments to the Editor</div></div>
+        <div class="pg-ref-card"><div class="rk">Adicionar revisor</div><div class="rv">Aba Review → Add Reviewer</div></div>
+        <div class="pg-ref-card"><div class="rk">Enviar lembrete</div><div class="rv">Aba Review → Send Reminder (ícone de envelope)</div></div>
+        <div class="pg-ref-card"><div class="rk">Ler pareceres</div><div class="rv">Aba Review → cartão do revisor → Read Review</div></div>
+        <div class="pg-ref-card"><div class="rk">Registar recomendação</div><div class="rv">Aba Review → Make Recommendation</div></div>
+        <div class="pg-ref-card"><div class="rk">Mensagem ao autor</div><div class="rv">Submission → Discussions → Add Discussion</div></div>
+        <div class="pg-ref-card"><div class="rk">Mensagem a um revisor</div><div class="rv">Cartão do revisor → Email Reviewer</div></div>
+        <div class="pg-ref-card"><div class="rk">Ver submissão revista</div><div class="rv">Aba Review → secção Revisions</div></div>
+        <div class="pg-ref-card"><div class="rk">Notas privadas do editor</div><div class="rv">Submission → Editor Discussion</div></div>
+        <div class="pg-ref-card"><div class="rk">Registo de atividade</div><div class="rv">Submission → aba Activity</div></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══ 15. CONTACTO ═════════════════════════════════ -->
+  <div class="pg-sec" id="pg-s15-pt">
+    <div class="pg-sec-hd"><span class="pg-sec-num">15</span> Contacto e apoio</div>
+    <div class="pg-sec-body">
+      <div class="pg-tbl-wrap">
+        <table>
+          <thead><tr><th>Para</th><th>Contacto</th></tr></thead>
+          <tbody>
+            <tr><td>Questões editoriais estratégicas, decisões, conflitos de interesse</td><td>Editor(a)-Chefe — <a href="mailto:editor@pedagogicalperspective.com">editor@pedagogicalperspective.com</a></td></tr>
+            <tr><td>Acesso ao OJS, questões técnicas, agenda, modelos</td><td>Editor(a) Executivo(a) — <a href="mailto:info@pedagogicalperspective.com">info@pedagogicalperspective.com</a></td></tr>
+            <tr><td>Informação geral da revista</td><td><a href="https://pedagogicalperspective.com" target="_blank">pedagogicalperspective.com</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pg-info no-italic">Metas de tempo de resposta: Editor(a) Executivo(a) num dia útil; Editor(a)-Chefe em três dias úteis para assuntos correntes, mais cedo para decisões com prazo.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ FOOTER ═══════════════════════════════════════ -->
+  <div class="pg-foot">
+    <div class="pf-t">Pedagogical Perspective</div>
+    <div class="pf-s">Número Especial · Vol. 5, N.º 3 · Agosto de 2026</div>
+    <div class="pf-l">eISSN 2822-4841 &nbsp;·&nbsp; <a href="https://pedagogicalperspective.com">www.pedagogicalperspective.com</a></div>
+  </div>
+
+</div>
+
+</div>
+
+<script>
+(function () {
+  var KEY  = 'pedper_ge_workflow_lang';
+  var ROOT = document.currentScript.parentElement.querySelector('.pp-i18n-root') ||
+             document.querySelector('.pp-i18n-root');
+  if (!ROOT) return;
+
+  var BTNS = ROOT.querySelectorAll('.pp-langbar .pp-lb-btn');
+
+  function applyLang (lang) {
+    if (!lang || ['tr','en','pt'].indexOf(lang) === -1) lang = 'tr';
+    ROOT.classList.remove('lang-tr','lang-en','lang-pt');
+    ROOT.classList.add('lang-' + lang);
+    BTNS.forEach(function (b) {
+      var on = b.getAttribute('data-set-lang') === lang;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.documentElement.setAttribute('lang', lang);
+    try { localStorage.setItem(KEY, lang); } catch (e) { /* sessizce yoksay */ }
+  }
+
+  // İlk yükleme: localStorage > tarayıcı dili > Türkçe
+  var initial = null;
+  try { initial = localStorage.getItem(KEY); } catch (e) { /* yoksay */ }
+  if (!initial) {
+    var nav = (navigator.language || '').toLowerCase();
+    if      (nav.startsWith('tr')) initial = 'tr';
+    else if (nav.startsWith('pt')) initial = 'pt';
+    else if (nav.startsWith('en')) initial = 'en';
+    else                            initial = 'tr';   // varsayılan
+  }
+  applyLang(initial);
+
+  // Tıklama olayları
+  BTNS.forEach(function (b) {
+    b.addEventListener('click', function () {
+      applyLang(b.getAttribute('data-set-lang'));
+      // Bölüm bağlantısına bağlı değilse, sayfanın başına kaydır
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+})();
+</script>
